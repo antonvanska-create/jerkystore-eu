@@ -204,7 +204,7 @@
             {%- when 'buy_buttons' -%}
               <product-form class="product__form" {{ block.shopify_attributes }}>
                 {%- form 'product', product, id: 'ProductForm', novalidate: 'novalidate' -%}
-                  <input type="hidden" name="id" value="{{ current_variant.id }}" disabled>
+                  <input type="hidden" name="id" value="{{ current_variant.id }}" {% unless current_variant.available %}disabled{% endunless %}>
 
                   <div class="product__buy-buttons">
                     {%- if block.settings.show_quantity -%}
