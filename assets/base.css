@@ -205,7 +205,13 @@ h5, .h5 { font-size: calc(1.5rem * var(--font-heading-scale)); }
 }
 
 .section--dark .eyebrow,
-.section--dark .link-arrow {
+.section--dark .link-arrow,
+.hero .eyebrow {
+  color: rgb(var(--color-accent-light, var(--color-accent)));
+}
+
+.section--dark .rte a,
+.collection-banner .rte a {
   color: rgb(var(--color-accent-light, var(--color-accent)));
 }
 

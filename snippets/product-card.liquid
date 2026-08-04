@@ -95,7 +95,7 @@
         {%- if product.variants.size == 1 and product.available -%}
           <product-form class="product-card__quick-add">
             {%- form 'product', product, class: 'quick-add-form' -%}
-              <input type="hidden" name="id" value="{{ product.first_available_variant.id }}" disabled>
+              <input type="hidden" name="id" value="{{ product.first_available_variant.id }}">
               <button
                 type="submit"
                 name="add"

@@ -31,7 +31,8 @@
                 loading="lazy"
               >
             {%- else -%}
-              {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- assign placeholder_index = forloop.index0 | modulo: 6 | plus: 1 -%}
+              {{ 'collection-' | append: placeholder_index | placeholder_svg_tag: 'placeholder-svg' }}
             {%- endif -%}
           </div>
           <div class="collection-tile__overlay"></div>
