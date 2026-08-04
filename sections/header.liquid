@@ -1,4 +1,4 @@
-<div class="header-wrapper">
+<div class="header-wrapper {% if section.settings.scheme == 'dark' %}header-wrapper--dark{% endif %}">
   <header class="header page-width">
     <button
       type="button"
@@ -173,6 +173,16 @@
 {
   "name": "Header",
   "settings": [
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Header color",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "light"
+    },
     {
       "type": "image_picker",
       "id": "logo",

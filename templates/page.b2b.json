@@ -4,6 +4,8 @@
       "type": "hero",
       "settings": {
         "overlay_opacity": 60,
+        "chevron": true,
+        "scheme": "dark",
         "height": "medium",
         "alignment": "left",
         "eyebrow": "B2B & Wholesale",

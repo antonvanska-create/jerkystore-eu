@@ -1,4 +1,4 @@
-<div class="hero hero--{{ section.settings.height }}" style="--hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}">
+<div class="hero hero--{{ section.settings.height }} {% if section.settings.chevron %}hero--chevron{% endif %} {% if section.settings.scheme == 'accent' %}hero--accent{% endif %}" style="--hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}">
   {%- if section.settings.image != blank -%}
     <div class="hero__media">
       <img
@@ -57,6 +57,24 @@
       "step": 5,
       "unit": "%",
       "default": 55
+    },
+    {
+      "type": "checkbox",
+      "id": "chevron",
+      "label": "Chevron bottom edge",
+      "info": "Clips the bottom of the banner into a downward-pointing V.",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Background color",
+      "info": "Used when no image is set, and behind the overlay.",
+      "options": [
+        { "value": "dark", "label": "Dark" },
+        { "value": "accent", "label": "Accent" }
+      ],
+      "default": "dark"
     },
     {
       "type": "select",

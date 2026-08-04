@@ -35,6 +35,7 @@
     "header": {
       "type": "header",
       "settings": {
+        "scheme": "dark",
         "logo_width": 140,
         "menu": "main-menu"
       }
