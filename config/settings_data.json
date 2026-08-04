@@ -20,7 +20,6 @@
     "layout_page_width": 1300,
     "layout_section_spacing": 64,
     "layout_corner_radius": 10,
-    "button_style": "solid",
     "button_uppercase": true,
     "card_image_ratio": "square",
     "card_show_second_image": true,

@@ -45,7 +45,7 @@
 
         <div class="cart-item__controls">
           <quantity-input class="quantity">
-            <button type="button" name="minus" aria-label="{{ 'cart.items.decrease_quantity' | t: title: item.product.title | escape }}">
+            <button type="button" class="quantity__button" name="minus" aria-label="{{ 'cart.items.decrease_quantity' | t: title: item.product.title | escape }}">
               {% render 'icon', icon: 'minus', class: 'icon--small' %}
             </button>
             <input
@@ -58,7 +58,7 @@
               data-line="{{ forloop.index }}"
               aria-label="{{ 'cart.items.quantity' | t }}"
             >
-            <button type="button" name="plus" aria-label="{{ 'cart.items.increase_quantity' | t: title: item.product.title | escape }}">
+            <button type="button" class="quantity__button" name="plus" aria-label="{{ 'cart.items.increase_quantity' | t: title: item.product.title | escape }}">
               {% render 'icon', icon: 'plus', class: 'icon--small' %}
             </button>
           </quantity-input>

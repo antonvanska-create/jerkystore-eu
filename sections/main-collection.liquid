@@ -15,11 +15,12 @@
           {%- endif -%}
 
           {%- if section.settings.enable_sorting -%}
+            {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
             <div class="field hidden-mobile">
               <label class="field__label" for="SortBy">{{ 'collections.sorting.title' | t }}</label>
               <select id="SortBy" data-sort-by aria-label="{{ 'collections.sorting.title' | t }}">
                 {%- for option in collection.sort_options -%}
-                  <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                  <option value="{{ option.value }}" {% if option.value == current_sort %}selected{% endif %}>
                     {{ option.name }}
                   </option>
                 {%- endfor -%}

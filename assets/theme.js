@@ -172,6 +172,7 @@
     var modal = document.getElementById('SearchModal');
     if (!modal) return;
     modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     var input = modal.querySelector('input[type="search"]');
     if (input) input.focus();
@@ -181,6 +182,7 @@
 
   var PredictiveSearch = (function () {
     var timer = null;
+    var requestId = 0;
 
     function init() {
       var input = document.querySelector('[data-predictive-search-input]');
@@ -204,9 +206,11 @@
         '.json?q=' + encodeURIComponent(query) +
         '&resources[type]=product,query,collection&resources[limit]=6&resources[options][unavailable_products]=last';
 
+      var thisRequest = ++requestId;
       fetch(url)
         .then(function (r) { return r.json(); })
         .then(function (data) {
+          if (thisRequest !== requestId) return;
           var products = (data.resources.results.products || []).slice(0, 6);
           var queries = (data.resources.results.queries || []).slice(0, 4);
           var html = '';
@@ -307,7 +311,12 @@
   document.addEventListener('change', function (event) {
     var input = event.target.closest('[data-cart-quantity-input]');
     if (!input) return;
-    changeCartLine(input.getAttribute('data-line'), parseInt(input.value, 10), input);
+    var quantity = parseInt(input.value, 10);
+    if (isNaN(quantity) || quantity < 0) {
+      input.value = input.defaultValue || 1;
+      return;
+    }
+    changeCartLine(input.getAttribute('data-line'), quantity, input);
   });
 
   document.addEventListener('click', function (event) {
@@ -448,7 +457,10 @@
       var priceEl = this.container.querySelector('[data-price-wrapper]');
 
       if (!variant) {
-        if (button) button.setAttribute('aria-disabled', 'true');
+        if (button) {
+          button.setAttribute('aria-disabled', 'true');
+          button.disabled = true;
+        }
         if (buttonText) buttonText.textContent = strings.unavailable || 'Unavailable';
         return;
       }
@@ -465,8 +477,10 @@
         if (checked && labelValue) labelValue.textContent = checked.value;
       });
 
-      // Price
+      // Price (preserve the server-rendered tax/shipping note)
       if (priceEl) {
+        var taxNote = priceEl.querySelector('.price__tax-note');
+        var taxNoteHtml = taxNote ? taxNote.outerHTML : '';
         var html = '';
         if (variant.compare_at_price && variant.compare_at_price > variant.price) {
           html +=
@@ -483,7 +497,7 @@
             '<span class="price__unit">' + formatMoney(variant.unit_price) + ' / ' +
             ref + variant.unit_price_measurement.reference_unit + '</span>';
         }
-        priceEl.innerHTML = html;
+        priceEl.innerHTML = html + taxNoteHtml;
       }
 
       // Availability
@@ -654,6 +668,17 @@
     url.searchParams.set('sort_by', sortSelect.value);
     url.searchParams.delete('page');
     var facetForm = document.querySelector('facet-filters-form');
+    if (facetForm && facetForm.form) {
+      // Keep the chosen sort in the facet form so later filter changes preserve it
+      var hidden = facetForm.form.querySelector('input[name="sort_by"]');
+      if (!hidden) {
+        hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.name = 'sort_by';
+        facetForm.form.appendChild(hidden);
+      }
+      hidden.value = sortSelect.value;
+    }
     if (facetForm && facetForm.renderPage) {
       facetForm.renderPage(url.pathname + url.search);
     } else {

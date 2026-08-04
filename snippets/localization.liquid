@@ -2,8 +2,12 @@
   Renders country (currency) and language selectors.
   Usage: {% render 'localization', id_suffix: 'footer' %}
 {%- endcomment -%}
+{%- liquid
+  assign country_form_id = 'CountryForm-' | append: id_suffix
+  assign locale_form_id = 'LocaleForm-' | append: id_suffix
+-%}
 {%- if localization.available_countries.size > 1 -%}
-  {%- form 'localization', id: 'CountryForm-' | append: id_suffix, class: 'localization-form' -%}
+  {%- form 'localization', id: country_form_id, class: 'localization-form' -%}
     <label class="visually-hidden" for="CountrySelect-{{ id_suffix }}">{{ 'localization.country_label' | t }}</label>
     <select
       id="CountrySelect-{{ id_suffix }}"
@@ -24,7 +28,7 @@
 {%- endif -%}
 
 {%- if localization.available_languages.size > 1 -%}
-  {%- form 'localization', id: 'LocaleForm-' | append: id_suffix, class: 'localization-form' -%}
+  {%- form 'localization', id: locale_form_id, class: 'localization-form' -%}
     <label class="visually-hidden" for="LocaleSelect-{{ id_suffix }}">{{ 'localization.language_label' | t }}</label>
     <select
       id="LocaleSelect-{{ id_suffix }}"

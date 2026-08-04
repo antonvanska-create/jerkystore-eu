@@ -13,13 +13,15 @@
   assign price = target.price | default: 1999
   assign compare_at_price = target.compare_at_price
   assign money_price = price | money
-  if settings.currency_code_enabled
-    assign money_price = price | money_with_currency
-  endif
 
   if product.price_varies and use_variant != true
     assign money_price = 'products.product.price.from_price_html' | t: price: money_price
   endif
+
+  assign unit_target = target
+  unless unit_target.unit_price_measurement
+    assign unit_target = product.selected_or_first_available_variant
+  endunless
 -%}
 
 <div class="price {{ price_class }}" data-price-wrapper>
@@ -32,15 +34,15 @@
     <span>{{ money_price }}</span>
   {%- endif -%}
 
-  {%- if show_unit_price and target.unit_price_measurement -%}
+  {%- if show_unit_price and unit_target.unit_price_measurement -%}
     <span class="price__unit">
       <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-      {{ target.unit_price | money }}
+      {{ unit_target.unit_price | money }}
       <span aria-hidden="true">/</span>
-      {%- if target.unit_price_measurement.reference_value != 1 -%}
-        {{- target.unit_price_measurement.reference_value -}}
+      {%- if unit_target.unit_price_measurement.reference_value != 1 -%}
+        {{- unit_target.unit_price_measurement.reference_value -}}
       {%- endif -%}
-      {{ target.unit_price_measurement.reference_unit }}
+      {{ unit_target.unit_price_measurement.reference_unit }}
     </span>
   {%- endif -%}
 

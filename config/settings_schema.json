@@ -178,16 +178,6 @@
     "name": "Buttons",
     "settings": [
       {
-        "type": "select",
-        "id": "button_style",
-        "label": "Button style",
-        "options": [
-          { "value": "solid", "label": "Solid" },
-          { "value": "outline", "label": "Outline" }
-        ],
-        "default": "solid"
-      },
-      {
         "type": "checkbox",
         "id": "button_uppercase",
         "label": "Uppercase button text",

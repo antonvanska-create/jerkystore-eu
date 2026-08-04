@@ -5,9 +5,11 @@
 {%- liquid
   assign threshold_raw = settings.cart_free_shipping_threshold | strip
 -%}
-{%- if settings.cart_show_free_shipping_bar and threshold_raw != blank -%}
+{%- liquid
+  assign threshold = threshold_raw | times: 100
+-%}
+{%- if settings.cart_show_free_shipping_bar and threshold > 0 -%}
   {%- liquid
-    assign threshold = threshold_raw | times: 100
     assign remaining = threshold | minus: cart.total_price
     assign progress = cart.total_price | times: 100 | divided_by: threshold
     if progress > 100

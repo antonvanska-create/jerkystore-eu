@@ -84,9 +84,10 @@
                   {%- assign rating_value = product.metafields.reviews.rating.value.rating | times: 1.0 -%}
                   {%- assign rating_max = product.metafields.reviews.rating.value.scale_max | default: 5 | times: 1.0 -%}
                   {%- assign rating_percent = rating_value | divided_by: rating_max | times: 100 -%}
+                  {%- assign rating_count = product.metafields.reviews.rating_count.value | default: 0 -%}
                   <div class="rating product__rating" aria-label="{{ 'products.product.rating_label' | t: rating: rating_value, max: rating_max }}">
                     <span class="rating__stars" style="--rating-percent: {{ rating_percent | round: 1 }}%" aria-hidden="true"></span>
-                    <span>{{ 'products.product.reviews_count' | t: count: product.metafields.reviews.rating_count.value | default: 0 }}</span>
+                    <span>{{ 'products.product.reviews_count' | t: count: rating_count }}</span>
                   </div>
                 {%- endif -%}
               </div>
@@ -211,7 +212,7 @@
                         <label class="variant-picker__label" for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
                         <div class="product__buy-row">
                           <quantity-input class="quantity">
-                            <button type="button" name="minus" aria-label="{{ 'products.product.decrease_quantity' | t }}">
+                            <button type="button" class="quantity__button" name="minus" aria-label="{{ 'products.product.decrease_quantity' | t }}">
                               {% render 'icon', icon: 'minus', class: 'icon--small' %}
                             </button>
                             <input
@@ -222,7 +223,7 @@
                               value="1"
                               min="1"
                             >
-                            <button type="button" name="plus" aria-label="{{ 'products.product.increase_quantity' | t }}">
+                            <button type="button" class="quantity__button" name="plus" aria-label="{{ 'products.product.increase_quantity' | t }}">
                               {% render 'icon', icon: 'plus', class: 'icon--small' %}
                             </button>
                           </quantity-input>

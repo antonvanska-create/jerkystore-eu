@@ -63,22 +63,36 @@
 
 <script>
   (function () {
-    if (typeof Shopify !== 'undefined' && Shopify.CountryProvinceSelector) {
-      new Shopify.CountryProvinceSelector(
-        'AddressCountry-{{ id_prefix }}',
-        'AddressProvince-{{ id_prefix }}',
-        { hideElement: 'AddressProvince-{{ id_prefix }}' }
-      );
-    } else {
-      // Preselect the saved country without the Shopify helper
-      var select = document.getElementById('AddressCountry-{{ id_prefix }}');
-      if (select && select.getAttribute('data-default')) {
-        select.value = select.getAttribute('data-default');
+    var country = document.getElementById('AddressCountry-{{ id_prefix }}');
+    var province = document.getElementById('AddressProvince-{{ id_prefix }}');
+    if (!country || !province) return;
+
+    function updateProvinces() {
+      var option = country.options[country.selectedIndex];
+      var provinces = [];
+      try {
+        provinces = JSON.parse(option.getAttribute('data-provinces') || '[]');
+      } catch (e) {}
+      province.innerHTML = '';
+      var field = province.closest('.field');
+      if (!provinces.length) {
+        if (field) field.setAttribute('hidden', '');
+        return;
       }
-      var province = document.getElementById('AddressProvince-{{ id_prefix }}');
-      if (province && province.options.length === 0) {
-        province.closest('.field').setAttribute('hidden', '');
-      }
+      if (field) field.removeAttribute('hidden');
+      provinces.forEach(function (p) {
+        var opt = document.createElement('option');
+        opt.value = p[0];
+        opt.textContent = p[1];
+        province.appendChild(opt);
+      });
+      var saved = province.getAttribute('data-default');
+      if (saved) province.value = saved;
     }
+
+    var savedCountry = country.getAttribute('data-default');
+    if (savedCountry) country.value = savedCountry;
+    country.addEventListener('change', updateProvinces);
+    updateProvinces();
   })();
 </script>

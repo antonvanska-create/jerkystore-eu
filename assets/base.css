@@ -204,6 +204,11 @@ h5, .h5 { font-size: calc(1.5rem * var(--font-heading-scale)); }
   color: rgba(var(--color-dark-text), 0.7);
 }
 
+.section--dark .eyebrow,
+.section--dark .link-arrow {
+  color: rgb(var(--color-accent-light, var(--color-accent)));
+}
+
 .section--surface {
   background-color: rgb(var(--color-surface));
 }
@@ -890,7 +895,8 @@ details[open] > .menu-drawer__link .icon-caret {
 
 .media > img,
 .media > video,
-.media > iframe {
+.media > iframe,
+.media > svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -939,6 +945,7 @@ details[open] > .menu-drawer__link .icon-caret {
   display: flex;
   flex-direction: column;
   background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-text));
   border-radius: var(--radius);
   border: 1px solid rgba(var(--color-text), 0.07);
   overflow: hidden;
@@ -1569,6 +1576,7 @@ details[open] > .menu-drawer__link .icon-caret {
   display: flex;
   flex-direction: column;
   background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-text));
   border: 1px solid rgba(var(--color-text), 0.07);
   border-radius: var(--radius);
   overflow: hidden;
@@ -1784,6 +1792,19 @@ details[open] > .menu-drawer__link .icon-caret {
 .facets {
   position: sticky;
   top: 9rem;
+}
+
+.facets__mobile-header {
+  display: none;
+}
+
+@media screen and (max-width: 989px) {
+  .facets__mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+  }
 }
 
 .facets__group {
@@ -2704,18 +2725,21 @@ details[open] > .accordion__summary .icon-caret {
 }
 
 .localization-form select {
-  background-color: rgba(var(--color-dark-text), 0.08);
-  border-color: rgba(var(--color-dark-text), 0.2);
-  color: rgb(var(--color-dark-text));
   min-height: 4.2rem;
   padding-top: 0.8rem;
   padding-bottom: 0.8rem;
   width: auto;
   font-size: 1.3rem;
+}
+
+.footer .localization-form select {
+  background-color: rgba(var(--color-dark-text), 0.08);
+  border-color: rgba(var(--color-dark-text), 0.2);
+  color: rgb(var(--color-dark-text));
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.5' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
 }
 
-.localization-form select option {
+.footer .localization-form select option {
   color: #1F1812;
 }
 
@@ -2909,13 +2933,13 @@ details[open] > .accordion__summary .icon-caret {
 
 /* --- Animations -------------------------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-trigger {
+  .js .scroll-trigger {
     opacity: 0;
     transform: translateY(16px);
     transition: opacity 0.5s ease, transform 0.5s ease;
   }
 
-  .scroll-trigger.is-visible {
+  .js .scroll-trigger.is-visible {
     opacity: 1;
     transform: translateY(0);
   }

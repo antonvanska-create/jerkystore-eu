@@ -6,11 +6,13 @@
   assign heading_font_bold = heading_font | font_modify: 'weight', '700'
 -%}
 
-{{ body_font | font_face: font_display: 'swap' }}
-{{ heading_font | font_face: font_display: 'swap' }}
-{%- if body_font_bold -%}{{ body_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
-{%- if body_font_italic -%}{{ body_font_italic | font_face: font_display: 'swap' }}{%- endif -%}
-{%- if heading_font_bold -%}{{ heading_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
+<style>
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {%- if body_font_bold -%}{{ body_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if body_font_italic -%}{{ body_font_italic | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if heading_font_bold -%}{{ heading_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
+</style>
 
 {% style %}
   :root {
@@ -44,6 +46,8 @@
     --color-text: {{ settings.color_text.red }}, {{ settings.color_text.green }}, {{ settings.color_text.blue }};
     --color-text-subdued: {{ settings.color_text_subdued.red }}, {{ settings.color_text_subdued.green }}, {{ settings.color_text_subdued.blue }};
     --color-accent: {{ settings.color_accent.red }}, {{ settings.color_accent.green }}, {{ settings.color_accent.blue }};
+    {%- assign accent_light = settings.color_accent | color_lighten: 28 %}
+    --color-accent-light: {{ accent_light | color_extract: 'red' }}, {{ accent_light | color_extract: 'green' }}, {{ accent_light | color_extract: 'blue' }};
     --color-accent-contrast: {{ settings.color_accent_contrast.red }}, {{ settings.color_accent_contrast.green }}, {{ settings.color_accent_contrast.blue }};
     --color-dark-background: {{ settings.color_dark_background.red }}, {{ settings.color_dark_background.green }}, {{ settings.color_dark_background.blue }};
     --color-dark-surface: {{ settings.color_dark_surface.red }}, {{ settings.color_dark_surface.green }}, {{ settings.color_dark_surface.blue }};
