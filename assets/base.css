@@ -2990,3 +2990,172 @@ details[open] > .accordion__summary .icon-caret {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+/* ==========================================================================
+   Variant layer — refined premium (Lakrids by Bülow-inspired)
+   Near-monochrome UI, warm putty ground with paper grain, pill buttons,
+   frosted floating header, one pastel-gradient signature accent.
+   ========================================================================== */
+
+/* Paper-grain texture over the warm ground */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.89 0 0 0 0 0.77 0 0 0 0 0.77 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Pill buttons: primary solid ink with a pastel gradient ring on hover,
+   secondary as quiet ghost outline */
+.button {
+  border-radius: 999px;
+  border-width: 1px;
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.02em;
+}
+
+.button:hover {
+  transform: none;
+  filter: none;
+}
+
+.button:not(.button--secondary):not(.button--dark):hover {
+  background:
+    linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))) padding-box,
+    linear-gradient(270deg, #e2e396, #ffdd6d, #ffa438, #ff7962, #ffa0cf, #d6b9fc) border-box;
+  border-color: transparent;
+}
+
+.button--secondary {
+  border-color: rgba(var(--color-text), 0.35);
+}
+
+.button--secondary:hover {
+  background-color: rgb(var(--color-text));
+  border-color: rgb(var(--color-text));
+  color: rgb(var(--color-background));
+}
+
+.slider-button,
+.header__icon,
+.drawer__close {
+  border-radius: 50%;
+}
+
+/* Frosted floating header bar */
+.header-wrapper {
+  top: 1rem;
+  margin: 0 1rem;
+  border-radius: 12px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+}
+
+@media screen and (min-width: 990px) {
+  .header-wrapper {
+    margin: 0 auto;
+    max-width: calc(var(--page-width) - 2rem);
+  }
+}
+
+.header {
+  min-height: 6rem;
+}
+
+.header__menu-link {
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  font-size: 1.3rem;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.header__menu-link:hover {
+  background-color: rgba(var(--color-text), 0.05);
+  color: rgb(var(--color-text));
+}
+
+/* Light hero: type-first, on the page ground */
+.hero--light {
+  background-color: transparent;
+  color: rgb(var(--color-text));
+}
+
+.hero--light .hero__overlay {
+  display: none;
+}
+
+.hero--light .hero__text {
+  color: rgb(var(--color-text-subdued));
+  opacity: 1;
+}
+
+.hero--light .eyebrow {
+  color: rgb(var(--color-text-subdued));
+}
+
+.hero__heading {
+  letter-spacing: 0.04em;
+}
+
+/* Quiet cards: hairline borders, soft hover, no lift theatrics */
+.product-card,
+.article-card {
+  border-color: rgba(var(--color-text), 0.06);
+  box-shadow: none;
+}
+
+.product-card:hover,
+.article-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+}
+
+/* Eyebrows: tracked micro-labels, ink not accent */
+.eyebrow {
+  color: rgb(var(--color-text-subdued));
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  font-size: 1.2rem;
+  letter-spacing: 0.16em;
+}
+
+.section--dark .eyebrow {
+  color: rgba(var(--color-dark-text), 0.6);
+}
+
+/* Signature gradient underline on arrow links */
+.link-arrow {
+  color: rgb(var(--color-text));
+  position: relative;
+  padding-bottom: 0.3rem;
+}
+
+.link-arrow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(270deg, #e2e396, #ffdd6d, #ffa438, #ff7962, #ffa0cf, #d6b9fc);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.link-arrow:hover::after {
+  opacity: 1;
+}
+
+.section--dark .link-arrow {
+  color: rgb(var(--color-dark-text));
+}
+
+/* Restrained badges */
+.badge {
+  background-color: rgb(var(--color-text));
+  color: rgb(var(--color-background));
+  letter-spacing: 0.08em;
+}
