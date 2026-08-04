@@ -1,0 +1,300 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "overlay_opacity": 60,
+        "height": "medium",
+        "alignment": "left",
+        "eyebrow": "B2B & Wholesale",
+        "heading": "Wholesale Jerky & Meat Snacks for Your Business",
+        "heading_size": "h1",
+        "text": "Europe's largest online jerky assortment, now at wholesale prices. 15+ brands. 150+ products. One supplier. VAT 0% for EU businesses outside Germany.",
+        "button_label": "Register for B2B prices",
+        "button_link": "/pages/b2b-registration",
+        "button_label_2": "Already registered? Log in",
+        "button_link_2": "/account/login"
+      }
+    },
+    "stats": {
+      "type": "usp-bar",
+      "blocks": {
+        "stat-1": {
+          "type": "usp",
+          "settings": {
+            "icon": "star",
+            "title": "15+ brands",
+            "text": "From global favourites to European craft"
+          }
+        },
+        "stat-2": {
+          "type": "usp",
+          "settings": {
+            "icon": "box",
+            "title": "150+ products in stock",
+            "text": "One supplier, one order, one invoice"
+          }
+        },
+        "stat-3": {
+          "type": "usp",
+          "settings": {
+            "icon": "globe",
+            "title": "25+ EU countries + CH",
+            "text": "Shipped from Dresden, Germany with tracking"
+          }
+        },
+        "stat-4": {
+          "type": "usp",
+          "settings": {
+            "icon": "percent",
+            "title": "0% VAT",
+            "text": "For VAT-registered EU businesses outside Germany"
+          }
+        }
+      },
+      "block_order": ["stat-1", "stat-2", "stat-3", "stat-4"],
+      "settings": {
+        "color_scheme": "surface",
+        "stacked": false
+      }
+    },
+    "audiences": {
+      "type": "multicolumn",
+      "blocks": {
+        "audience-1": {
+          "type": "column",
+          "settings": {
+            "icon": "box",
+            "title": "For offices & companies",
+            "text": "<p>Upgrade your office snack game. Beef jerky, biltong, and protein snacks are the perfect alternative to the usual chips and cookies. High in protein, long shelf life, no fridge needed.</p><p>Whether you're stocking a company kitchen, running a wellness program, planning team events, or just keeping your team fuelled — we've got you covered with the biggest variety in Europe.</p>",
+            "link_label": "Set up your office account",
+            "link": "/pages/b2b-registration"
+          }
+        },
+        "audience-2": {
+          "type": "column",
+          "settings": {
+            "icon": "handshake",
+            "title": "For shops & retailers",
+            "text": "<p>Looking for a unique product category with strong margins and loyal customers? Beef jerky and meat snacks are one of the fastest-growing snack segments in Europe, and your customers are already asking for it.</p><p>We supply specialty food shops, health food stores, delis, gas stations, gyms, and outdoor retailers across the EU. One supplier, 15+ brands, simple online ordering.</p>",
+            "link_label": "Apply for reseller pricing",
+            "link": "/pages/b2b-registration"
+          }
+        }
+      },
+      "block_order": ["audience-1", "audience-2"],
+      "settings": {
+        "eyebrow": "Who we supply",
+        "heading": "Built for your business",
+        "center_heading": true,
+        "columns": 2,
+        "color_scheme": "default"
+      }
+    },
+    "steps": {
+      "type": "multicolumn",
+      "blocks": {
+        "step-1": {
+          "type": "column",
+          "settings": {
+            "icon": "check",
+            "title": "1. Register",
+            "text": "<p>Create your free B2B account. Tell us a bit about your business and we'll activate your account within 1–3 business days.</p>"
+          }
+        },
+        "step-2": {
+          "type": "column",
+          "settings": {
+            "icon": "cart",
+            "title": "2. Browse & order",
+            "text": "<p>Access wholesale prices on 150+ products from 15+ brands. Order online anytime — no phone calls, no sales reps, no minimum drama.</p>"
+          }
+        },
+        "step-3": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "3. We ship",
+            "text": "<p>Orders ship from our warehouse in Dresden, Germany with tracking and insurance. EU + CH wide delivery.</p>"
+          }
+        }
+      },
+      "block_order": ["step-1", "step-2", "step-3"],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Getting started takes 2 minutes",
+        "center_heading": true,
+        "columns": 3,
+        "color_scheme": "dark"
+      }
+    },
+    "brands": {
+      "type": "logo-list",
+      "blocks": {
+        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "link": "shopify://collections/jack-links" } },
+        "brand-2": { "type": "logo", "settings": { "name": "BiFi", "link": "shopify://collections/bifi" } },
+        "brand-3": { "type": "logo", "settings": { "name": "Indiana", "link": "shopify://collections/indiana" } },
+        "brand-4": { "type": "logo", "settings": { "name": "Wild West", "link": "shopify://collections/wild-west" } },
+        "brand-5": { "type": "logo", "settings": { "name": "Renjer", "link": "shopify://collections/renjer" } },
+        "brand-6": { "type": "logo", "settings": { "name": "Kuivalihakundi", "link": "shopify://collections/kuivalihakundi" } },
+        "brand-7": { "type": "logo", "settings": { "name": "QINA Biltong", "link": "shopify://collections/qina-biltong" } },
+        "brand-8": { "type": "logo", "settings": { "name": "The Meat Makers", "link": "shopify://collections/the-meat-makers" } }
+      },
+      "block_order": ["brand-1", "brand-2", "brand-3", "brand-4", "brand-5", "brand-6", "brand-7", "brand-8"],
+      "settings": {
+        "heading": "15+ brands. One order. One invoice.",
+        "color_scheme": "surface"
+      }
+    },
+    "benefits": {
+      "type": "multicolumn",
+      "blocks": {
+        "benefit-1": {
+          "type": "column",
+          "settings": {
+            "icon": "star",
+            "title": "Europe's biggest assortment",
+            "text": "<p>15+ brands and 150+ products in one place. From mainstream favourites like Jack Link's to craft European brands like Renjer and Kuivalihakundi. No other wholesaler in Europe offers this range.</p>"
+          }
+        },
+        "benefit-2": {
+          "type": "column",
+          "settings": {
+            "icon": "percent",
+            "title": "VAT 0% for EU businesses",
+            "text": "<p>Registered businesses outside Germany shop VAT-free. It's automatic after account approval — no complicated paperwork, no manual claims. Just lower prices on every order.</p>"
+          }
+        },
+        "benefit-3": {
+          "type": "column",
+          "settings": {
+            "icon": "check",
+            "title": "No minimum order hassle",
+            "text": "<p>Need 5 bags or 500? We're flexible. No forced case quantities, no pallet minimums for standard orders. Resellers get special pricing — just ask.</p>"
+          }
+        },
+        "benefit-4": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast EU-wide shipping",
+            "text": "<p>Orders ship from Dresden, Germany. Every shipment comes with a tracking number and insurance. We deliver to all EU countries with competitive shipping rates.</p>"
+          }
+        },
+        "benefit-5": {
+          "type": "column",
+          "settings": {
+            "icon": "mail",
+            "title": "Automatic VAT invoicing",
+            "text": "<p>No need to chase invoices. Once your order ships, we send you a proper VAT invoice automatically. Your accounting team will love us.</p>"
+          }
+        },
+        "benefit-6": {
+          "type": "column",
+          "settings": {
+            "icon": "shield",
+            "title": "Real support, real humans",
+            "text": "<p>Questions about a product? Need help picking the right assortment for your shop? Email us at support@jerky.store and get a real answer.</p>"
+          }
+        }
+      },
+      "block_order": ["benefit-1", "benefit-2", "benefit-3", "benefit-4", "benefit-5", "benefit-6"],
+      "settings": {
+        "eyebrow": "Why us",
+        "heading": "Why businesses choose Jerky Store Europe",
+        "center_heading": true,
+        "columns": 3,
+        "color_scheme": "default"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "faq-1": {
+          "type": "question",
+          "settings": {
+            "question": "What is the minimum order quantity?",
+            "answer": "<p>There is no strict minimum order for standard B2B accounts. You can order as few or as many products as you need. For resellers looking for special pricing, we offer additional discounts — just reach out to us at support@jerky.store.</p>"
+          }
+        },
+        "faq-2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I get wholesale prices?",
+            "answer": "<p>Register for a free B2B account. Once we verify your business, you'll see wholesale pricing when you log in. Registration takes about 2 minutes, and account activation is typically done within 1–3 business days.</p>"
+          }
+        },
+        "faq-3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer VAT 0% pricing?",
+            "answer": "<p>Yes. All registered businesses outside Germany can shop with VAT 0% pricing under the EU reverse charge mechanism. This is applied automatically to your account after registration and verification. German businesses still pay standard VAT but benefit from wholesale pricing.</p>"
+          }
+        },
+        "faq-4": {
+          "type": "question",
+          "settings": {
+            "question": "What payment methods do you accept?",
+            "answer": "<p>We accept all major credit and debit cards, PayPal, Apple Pay, Google Pay, Klarna, bank transfer and Billie.</p>"
+          }
+        },
+        "faq-5": {
+          "type": "question",
+          "settings": {
+            "question": "How fast do you ship?",
+            "answer": "<p>Orders placed before 2pm CET are typically shipped the same or next business day from our warehouse in Dresden, Germany. Delivery within Germany takes 1–3 business days; EU-wide delivery is typically 3–7 business days depending on the destination.</p>"
+          }
+        },
+        "faq-6": {
+          "type": "question",
+          "settings": {
+            "question": "Do you provide product information for my shop?",
+            "answer": "<p>Yes. We can provide product descriptions, nutritional information, allergen data, and images for all products. Just let us know what you need and we'll send it over.</p>"
+          }
+        },
+        "faq-7": {
+          "type": "question",
+          "settings": {
+            "question": "What brands do you carry?",
+            "answer": "<p>We carry 15+ brands including Jack Link's, Wild West, BiFi, Indiana, Kings, Renjer, Cruga, QINA Biltong, Chokay, Kuivalihakundi, and many more. Browse our full catalogue in the shop.</p>"
+          }
+        },
+        "faq-8": {
+          "type": "question",
+          "settings": {
+            "question": "I'm a reseller. How do I get special rates?",
+            "answer": "<p>Register for a B2B account, then contact us by email and we'll set you up with reseller pricing based on your expected order volumes. You can email us directly at support@jerky.store.</p>"
+          }
+        }
+      },
+      "block_order": ["faq-1", "faq-2", "faq-3", "faq-4", "faq-5", "faq-6", "faq-7", "faq-8"],
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "B2B questions, answered",
+        "color_scheme": "surface"
+      }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "eyebrow": "Talk to us",
+        "heading": "Ready to stock up?",
+        "text": "<p>Join hundreds of businesses across Europe who trust Jerky Store Europe for their jerky and snack supply. Registration is free, takes 2 minutes, and there's no commitment. Prefer to talk first? Send us a message.</p>",
+        "email": "support@jerky.store",
+        "show_company_field": true,
+        "show_phone_field": true,
+        "submit_label": "Send message"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "stats",
+    "audiences",
+    "steps",
+    "brands",
+    "benefits",
+    "faq",
+    "contact"
+  ]
+}

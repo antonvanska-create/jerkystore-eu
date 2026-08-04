@@ -1,0 +1,49 @@
+{%- comment -%}
+  Renders social media icon links from theme settings.
+  Usage: {% render 'social-icons' %}
+{%- endcomment -%}
+{%- liquid
+  assign has_social = false
+  if settings.social_instagram_link != blank or settings.social_facebook_link != blank or settings.social_tiktok_link != blank or settings.social_youtube_link != blank or settings.social_linkedin_link != blank
+    assign has_social = true
+  endif
+-%}
+{%- if has_social -%}
+  <ul class="social-icons" role="list">
+    {%- if settings.social_instagram_link != blank -%}
+      <li>
+        <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" aria-label="Instagram">
+          {% render 'icon', icon: 'instagram' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_facebook_link != blank -%}
+      <li>
+        <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener" aria-label="Facebook">
+          {% render 'icon', icon: 'facebook' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_tiktok_link != blank -%}
+      <li>
+        <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener" aria-label="TikTok">
+          {% render 'icon', icon: 'tiktok' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_youtube_link != blank -%}
+      <li>
+        <a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener" aria-label="YouTube">
+          {% render 'icon', icon: 'youtube' %}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if settings.social_linkedin_link != blank -%}
+      <li>
+        <a href="{{ settings.social_linkedin_link }}" target="_blank" rel="noopener" aria-label="LinkedIn">
+          {% render 'icon', icon: 'linkedin' %}
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}

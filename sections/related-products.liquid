@@ -1,0 +1,82 @@
+<section class="section">
+  <div class="page-width">
+    <div
+      id="RelatedProducts-{{ section.id }}"
+      class="related-products"
+      data-related-products
+      data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+    >
+      {%- if recommendations.performed and recommendations.products_count > 0 -%}
+        <div class="section-header">
+          <h2>{{ section.settings.heading | escape }}</h2>
+        </div>
+        <div class="card-grid card-grid--4">
+          {%- for recommended_product in recommendations.products -%}
+            {% render 'product-card', product: recommended_product, lazy: true %}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var container = document.getElementById('RelatedProducts-{{ section.id }}');
+    if (!container) return;
+    var url = container.getAttribute('data-url');
+    var loaded = false;
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      fetch(url)
+        .then(function (r) { return r.text(); })
+        .then(function (text) {
+          var html = new DOMParser().parseFromString(text, 'text/html');
+          var fresh = html.querySelector('[data-related-products]');
+          if (fresh && fresh.innerHTML.trim().length) {
+            container.innerHTML = fresh.innerHTML;
+          }
+        })
+        .catch(function () {});
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            load();
+            observer.disconnect();
+          }
+        });
+      }, { rootMargin: '200px' });
+      observer.observe(container);
+    } else {
+      load();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You might also like"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

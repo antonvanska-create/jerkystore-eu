@@ -1,0 +1,59 @@
+{%- comment -%}
+  Renders a product price block.
+  Usage: {% render 'price', product: product, use_variant: true, show_unit_price: true, show_tax_note: true, price_class: 'price--large' %}
+  Accepts: product (product or variant parent), use_variant (bool), show_unit_price, show_tax_note, price_class
+{%- endcomment -%}
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign price = target.price | default: 1999
+  assign compare_at_price = target.compare_at_price
+  assign money_price = price | money
+  if settings.currency_code_enabled
+    assign money_price = price | money_with_currency
+  endif
+
+  if product.price_varies and use_variant != true
+    assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+  endif
+-%}
+
+<div class="price {{ price_class }}" data-price-wrapper>
+  {%- if compare_at_price > price -%}
+    <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+    <span class="price__sale">{{ money_price }}</span>
+    <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare_at_price | money }}</s>
+  {%- else -%}
+    <span>{{ money_price }}</span>
+  {%- endif -%}
+
+  {%- if show_unit_price and target.unit_price_measurement -%}
+    <span class="price__unit">
+      <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+      {{ target.unit_price | money }}
+      <span aria-hidden="true">/</span>
+      {%- if target.unit_price_measurement.reference_value != 1 -%}
+        {{- target.unit_price_measurement.reference_value -}}
+      {%- endif -%}
+      {{ target.unit_price_measurement.reference_unit }}
+    </span>
+  {%- endif -%}
+
+  {%- if show_tax_note -%}
+    <span class="price__tax-note">
+      {%- if cart.taxes_included -%}
+        {{ 'products.product.price.taxes_included' | t }}
+      {%- else -%}
+        {{ 'products.product.price.taxes_excluded' | t }}
+      {%- endif -%}
+      {%- if shop.shipping_policy.body != blank %}
+        <a href="{{ shop.shipping_policy.url }}">{{ 'products.product.price.shipping_policy' | t }}</a>
+      {%- endif -%}
+    </span>
+  {%- endif -%}
+</div>

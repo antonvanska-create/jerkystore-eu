@@ -1,0 +1,45 @@
+<div class="collection-banner">
+  {%- if section.settings.show_image and collection.image -%}
+    <div class="hero__media">
+      <img
+        src="{{ collection.image | image_url: width: 1800 }}"
+        srcset="{{ collection.image | image_url: width: 900 }} 900w, {{ collection.image | image_url: width: 1800 }} 1800w"
+        sizes="100vw"
+        alt="{{ collection.image.alt | default: collection.title | escape }}"
+        width="{{ collection.image.width }}"
+        height="{{ collection.image.height }}"
+        loading="eager"
+      >
+    </div>
+    <div class="hero__overlay" style="--hero-overlay: 0.6"></div>
+  {%- endif -%}
+
+  <div class="page-width">
+    <div class="collection-banner__content">
+      <h1>{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="collection-banner__description rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show collection image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

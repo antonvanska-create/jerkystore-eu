@@ -1,0 +1,68 @@
+{%- liquid
+  assign body_font = settings.type_body_font
+  assign heading_font = settings.type_heading_font
+  assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_font_italic = body_font | font_modify: 'style', 'italic'
+  assign heading_font_bold = heading_font | font_modify: 'weight', '700'
+-%}
+
+{{ body_font | font_face: font_display: 'swap' }}
+{{ heading_font | font_face: font_display: 'swap' }}
+{%- if body_font_bold -%}{{ body_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
+{%- if body_font_italic -%}{{ body_font_italic | font_face: font_display: 'swap' }}{%- endif -%}
+{%- if heading_font_bold -%}{{ heading_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
+
+{% style %}
+  :root {
+    --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-body-style: {{ body_font.style }};
+    --font-body-weight: {{ body_font.weight }};
+    {%- if body_font_bold %}
+    --font-body-weight-bold: {{ body_font_bold.weight }};
+    {%- else %}
+    --font-body-weight-bold: 700;
+    {%- endif %}
+    --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --font-heading-style: {{ heading_font.style }};
+    {%- if heading_font_bold %}
+    --font-heading-weight: {{ heading_font_bold.weight }};
+    {%- else %}
+    --font-heading-weight: {{ heading_font.weight }};
+    {%- endif %}
+    --font-heading-scale: {{ settings.type_heading_scale | divided_by: 100.0 }};
+    --font-body-scale: {{ settings.type_body_scale | divided_by: 100.0 }};
+    {%- if settings.type_heading_uppercase %}
+    --font-heading-transform: uppercase;
+    --font-heading-spacing: 0.02em;
+    {%- else %}
+    --font-heading-transform: none;
+    --font-heading-spacing: 0;
+    {%- endif %}
+
+    --color-background: {{ settings.color_background.red }}, {{ settings.color_background.green }}, {{ settings.color_background.blue }};
+    --color-surface: {{ settings.color_surface.red }}, {{ settings.color_surface.green }}, {{ settings.color_surface.blue }};
+    --color-text: {{ settings.color_text.red }}, {{ settings.color_text.green }}, {{ settings.color_text.blue }};
+    --color-text-subdued: {{ settings.color_text_subdued.red }}, {{ settings.color_text_subdued.green }}, {{ settings.color_text_subdued.blue }};
+    --color-accent: {{ settings.color_accent.red }}, {{ settings.color_accent.green }}, {{ settings.color_accent.blue }};
+    --color-accent-contrast: {{ settings.color_accent_contrast.red }}, {{ settings.color_accent_contrast.green }}, {{ settings.color_accent_contrast.blue }};
+    --color-dark-background: {{ settings.color_dark_background.red }}, {{ settings.color_dark_background.green }}, {{ settings.color_dark_background.blue }};
+    --color-dark-surface: {{ settings.color_dark_surface.red }}, {{ settings.color_dark_surface.green }}, {{ settings.color_dark_surface.blue }};
+    --color-dark-text: {{ settings.color_dark_text.red }}, {{ settings.color_dark_text.green }}, {{ settings.color_dark_text.blue }};
+    --color-sale: {{ settings.color_sale.red }}, {{ settings.color_sale.green }}, {{ settings.color_sale.blue }};
+    --color-success: {{ settings.color_success.red }}, {{ settings.color_success.green }}, {{ settings.color_success.blue }};
+    --color-error: {{ settings.color_error.red }}, {{ settings.color_error.green }}, {{ settings.color_error.blue }};
+
+    --page-width: {{ settings.layout_page_width }}px;
+    --section-spacing: {{ settings.layout_section_spacing }}px;
+    --radius: {{ settings.layout_corner_radius }}px;
+    --radius-small: {{ settings.layout_corner_radius | times: 0.6 | round }}px;
+
+    {%- if settings.button_uppercase %}
+    --button-transform: uppercase;
+    --button-spacing: 0.06em;
+    {%- else %}
+    --button-transform: none;
+    --button-spacing: 0.01em;
+    {%- endif %}
+  }
+{% endstyle %}

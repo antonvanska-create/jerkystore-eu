@@ -1,0 +1,57 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section-header section-header--center">
+      <span class="eyebrow">{{ 'blogs.general.eyebrow' | t }}</span>
+      <h1>{{ blog.title | escape }}</h1>
+    </div>
+
+    {%- if blog.all_tags.size > 0 -%}
+      <div class="article-tags" style="justify-content:center; margin-bottom:3.2rem">
+        {%- if current_tags -%}
+          <a href="{{ blog.url }}" style="border-color: rgb(var(--color-accent)); color: rgb(var(--color-accent))">{{ 'blogs.general.all_posts' | t }}</a>
+        {%- else -%}
+          <a href="{{ blog.url }}" style="background: rgb(var(--color-accent)); color: rgb(var(--color-accent-contrast)); border-color: rgb(var(--color-accent))">{{ 'blogs.general.all_posts' | t }}</a>
+        {%- endif -%}
+        {%- for tag in blog.all_tags -%}
+          {%- if current_tags contains tag -%}
+            <a href="{{ blog.url }}/tagged/{{ tag | handle }}" style="background: rgb(var(--color-accent)); color: rgb(var(--color-accent-contrast)); border-color: rgb(var(--color-accent))">{{ tag }}</a>
+          {%- else -%}
+            <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- paginate blog.articles by section.settings.posts_per_page -%}
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr))">
+        {%- for article in blog.articles -%}
+          {% render 'article-card', article: article, show_excerpt: section.settings.show_excerpt %}
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "settings": [
+    {
+      "type": "range",
+      "id": "posts_per_page",
+      "label": "Posts per page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

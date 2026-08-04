@@ -1,0 +1,61 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="origin">
+    <meta name="robots" content="noindex">
+
+    {%- assign gift_card_value = gift_card.initial_value | money -%}
+    <title>{{ 'gift_cards.issued.title' | t: value: gift_card_value, shop: shop.name }}</title>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {% render 'css-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    <main class="password-page" role="main" style="background-color: rgb(var(--color-background)); color: rgb(var(--color-text))">
+      <div class="password-page__box">
+        <span class="h3">{{ shop.name }}</span>
+
+        <div class="account-card" style="text-align:center; min-width: min(44rem, 90vw)">
+          {% render 'icon', icon: 'gift', class: 'icon--large' %}
+          <h1 class="h2" style="margin-top: 1.2rem">{{ 'gift_cards.issued.subtext' | t }}</h1>
+
+          <p class="h1" style="color: rgb(var(--color-accent)); margin: 1.6rem 0">
+            {{ gift_card.balance | money }}
+          </p>
+
+          {%- if gift_card.enabled == false or gift_card.expired -%}
+            <p class="badge badge--sold-out">{{ 'gift_cards.issued.expired' | t }}</p>
+          {%- endif -%}
+
+          <div class="account-card" style="margin: 1.6rem 0; background: rgba(var(--color-accent), 0.06)">
+            <code style="font-size: 2rem; letter-spacing: 0.2em">{{ gift_card.code | format_code }}</code>
+          </div>
+
+          {%- if gift_card.expires_on -%}
+            {%- assign expires_date = gift_card.expires_on | date: format: 'abbreviated_date' -%}
+            <p class="text-subdued" style="font-size: 1.4rem">
+              {{ 'gift_cards.issued.expires_on' | t: date: expires_date }}
+            </p>
+          {%- endif -%}
+
+          <a href="{{ shop.url }}" class="button" style="margin-top: 2rem" target="_blank" rel="noopener">
+            {{ 'gift_cards.issued.shop_link' | t }}
+          </a>
+
+          <p style="margin-top: 1.6rem">
+            <button class="link" onclick="window.print()">{{ 'gift_cards.issued.print' | t }}</button>
+          </p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

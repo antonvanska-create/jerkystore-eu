@@ -1,0 +1,84 @@
+{%- comment -%}
+  Shared address form fields.
+  Usage: {% render 'address-form-fields', form: form, id_prefix: 'AddressNew' %}
+{%- endcomment -%}
+<div class="form__row form__row--half">
+  <div class="field">
+    <label class="field__label" for="AddressFirstName-{{ id_prefix }}">{{ 'customer.addresses.first_name' | t }}</label>
+    <input class="field__input" type="text" id="AddressFirstName-{{ id_prefix }}" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name">
+  </div>
+  <div class="field">
+    <label class="field__label" for="AddressLastName-{{ id_prefix }}">{{ 'customer.addresses.last_name' | t }}</label>
+    <input class="field__input" type="text" id="AddressLastName-{{ id_prefix }}" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name">
+  </div>
+</div>
+
+<div class="field" style="margin-top:1.6rem">
+  <label class="field__label" for="AddressCompany-{{ id_prefix }}">{{ 'customer.addresses.company' | t }}</label>
+  <input class="field__input" type="text" id="AddressCompany-{{ id_prefix }}" name="address[company]" value="{{ form.company }}" autocomplete="organization">
+</div>
+
+<div class="field">
+  <label class="field__label" for="AddressAddress1-{{ id_prefix }}">{{ 'customer.addresses.address1' | t }}</label>
+  <input class="field__input" type="text" id="AddressAddress1-{{ id_prefix }}" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1">
+</div>
+
+<div class="field">
+  <label class="field__label" for="AddressAddress2-{{ id_prefix }}">{{ 'customer.addresses.address2' | t }}</label>
+  <input class="field__input" type="text" id="AddressAddress2-{{ id_prefix }}" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2">
+</div>
+
+<div class="form__row form__row--half">
+  <div class="field">
+    <label class="field__label" for="AddressZip-{{ id_prefix }}">{{ 'customer.addresses.zip' | t }}</label>
+    <input class="field__input" type="text" id="AddressZip-{{ id_prefix }}" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code" autocapitalize="characters">
+  </div>
+  <div class="field">
+    <label class="field__label" for="AddressCity-{{ id_prefix }}">{{ 'customer.addresses.city' | t }}</label>
+    <input class="field__input" type="text" id="AddressCity-{{ id_prefix }}" name="address[city]" value="{{ form.city }}" autocomplete="address-level2">
+  </div>
+</div>
+
+<div class="field">
+  <label class="field__label" for="AddressCountry-{{ id_prefix }}">{{ 'customer.addresses.country' | t }}</label>
+  <select
+    id="AddressCountry-{{ id_prefix }}"
+    name="address[country]"
+    data-default="{{ form.country }}"
+    autocomplete="country"
+  >
+    {{ all_country_option_tags }}
+  </select>
+</div>
+
+<div class="field">
+  <label class="field__label" for="AddressProvince-{{ id_prefix }}">{{ 'customer.addresses.province' | t }}</label>
+  <select id="AddressProvince-{{ id_prefix }}" name="address[province]" data-default="{{ form.province }}"></select>
+</div>
+
+<div class="field">
+  <label class="field__label" for="AddressPhone-{{ id_prefix }}">{{ 'customer.addresses.phone' | t }}</label>
+  <input class="field__input" type="tel" id="AddressPhone-{{ id_prefix }}" name="address[phone]" value="{{ form.phone }}" autocomplete="tel">
+</div>
+
+<script>
+  (function () {
+    if (typeof Shopify !== 'undefined' && Shopify.CountryProvinceSelector) {
+      new Shopify.CountryProvinceSelector(
+        'AddressCountry-{{ id_prefix }}',
+        'AddressProvince-{{ id_prefix }}',
+        { hideElement: 'AddressProvince-{{ id_prefix }}' }
+      );
+    } else {
+      // Preselect the saved country without the Shopify helper
+      var select = document.getElementById('AddressCountry-{{ id_prefix }}');
+      if (select && select.getAttribute('data-default')) {
+        select.value = select.getAttribute('data-default');
+      }
+      var province = document.getElementById('AddressProvince-{{ id_prefix }}');
+      if (province && province.options.length === 0) {
+        province.closest('.field').setAttribute('hidden', '');
+      }
+    }
+  })();
+</script>

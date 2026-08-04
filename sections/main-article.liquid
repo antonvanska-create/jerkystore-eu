@@ -1,0 +1,146 @@
+<article class="section">
+  <div class="page-width">
+    <header class="article-hero">
+      <div>
+        <span class="eyebrow">{{ blog.title | escape }}</span>
+        <h1>{{ article.title | escape }}</h1>
+      </div>
+      <div class="article-card__meta" style="justify-content:center">
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{- article.published_at | time_tag: format: 'date' -}}
+        </time>
+        {%- if section.settings.show_author -%}
+          <span>{{ 'blogs.article.by_author' | t: author: article.author }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- if article.image and section.settings.show_image -%}
+        <div class="article-hero__image">
+          <img
+            src="{{ article.image | image_url: width: 1400 }}"
+            srcset="{{ article.image | image_url: width: 700 }} 700w, {{ article.image | image_url: width: 1400 }} 1400w"
+            sizes="(min-width: 990px) 860px, 100vw"
+            alt="{{ article.image.alt | default: article.title | escape }}"
+            width="{{ article.image.width }}"
+            height="{{ article.image.height }}"
+            loading="eager"
+          >
+        </div>
+      {%- endif -%}
+    </header>
+
+    <div class="article-body rte">
+      {{ article.content }}
+    </div>
+
+    <footer class="article-footer">
+      {%- if article.tags.size > 0 -%}
+        <div class="article-tags">
+          {%- for tag in article.tags -%}
+            <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_share -%}
+        <div class="article-share">
+          <span class="text-subdued" style="font-size:1.4rem">{{ 'general.share.title' | t }}:</span>
+          <a class="header__icon" href="https://www.facebook.com/sharer/sharer.php?u={{ request.origin | append: article.url | url_encode }}" target="_blank" rel="noopener" aria-label="Facebook">
+            {% render 'icon', icon: 'facebook' %}
+          </a>
+          <a class="header__icon" href="https://twitter.com/intent/tweet?url={{ request.origin | append: article.url | url_encode }}&text={{ article.title | url_encode }}" target="_blank" rel="noopener" aria-label="X">
+            {% render 'icon', icon: 'share' %}
+          </a>
+        </div>
+      {%- endif -%}
+    </footer>
+
+    {%- if blog.comments_enabled? -%}
+      <div class="article-comments">
+        <h2 class="h3">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+
+        {%- if article.comments_count > 0 -%}
+          {%- paginate article.comments by 10 -%}
+            <div style="margin-top: 2rem">
+              {%- for comment in article.comments -%}
+                <div class="article-comment" id="{{ comment.id }}">
+                  <div class="rte">{{ comment.content }}</div>
+                  <p class="article-comment__meta">
+                    {{ comment.author }} &ndash; {{ comment.created_at | time_tag: format: 'date' }}
+                  </p>
+                </div>
+              {%- endfor -%}
+            </div>
+            {% render 'pagination', paginate: paginate %}
+          {%- endpaginate -%}
+        {%- endif -%}
+
+        {%- form 'new_comment', article -%}
+          <h3 class="h4" style="margin: 3.2rem 0 1.6rem">{{ 'blogs.comments.form_title' | t }}</h3>
+
+          {%- if form.posted_successfully? -%}
+            <p class="form-status form-status--success">
+              {%- if blog.moderated? -%}
+                {{ 'blogs.comments.success_moderated' | t }}
+              {%- else -%}
+                {{ 'blogs.comments.success' | t }}
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <div class="form-status form-status--error">
+              <ul>
+                {%- for field in form.errors -%}
+                  <li>{{ form.errors.translated_fields[field] }} {{ form.errors.messages[field] }}</li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="form__row form__row--half">
+            <div class="field">
+              <label class="field__label" for="CommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+              <input class="field__input" type="text" name="comment[author]" id="CommentAuthor" value="{{ form.author }}" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="CommentEmail">{{ 'blogs.comments.email' | t }}</label>
+              <input class="field__input" type="email" name="comment[email]" id="CommentEmail" value="{{ form.email }}" required>
+            </div>
+          </div>
+          <div class="field" style="margin-top:1.6rem">
+            <label class="field__label" for="CommentBody">{{ 'blogs.comments.message' | t }}</label>
+            <textarea class="field__input" name="comment[body]" id="CommentBody" required>{{ form.body }}</textarea>
+          </div>
+          <button type="submit" class="button" style="margin-top:1.6rem">{{ 'blogs.comments.post' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show share buttons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

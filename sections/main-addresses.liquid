@@ -1,0 +1,99 @@
+<section class="section">
+  <div class="page-width">
+    <div class="customer customer--wide">
+      <div class="customer__header">
+        <h1>{{ 'customer.addresses.title' | t }}</h1>
+        <p style="margin-top: 0.8rem">
+          <a class="link" href="{{ routes.account_url }}">{{ 'customer.account.return' | t }}</a>
+        </p>
+      </div>
+
+      <div style="text-align:center; margin-bottom: 3.2rem">
+        <button type="button" class="button" data-address-toggle="AddressNewForm" aria-expanded="false">
+          {{ 'customer.addresses.add_new' | t }}
+        </button>
+      </div>
+
+      <div id="AddressNewForm" hidden style="max-width: 56rem; margin: 0 auto 4rem">
+        {%- form 'customer_address', customer.new_address -%}
+          <h2 class="h4" style="margin-bottom: 1.6rem">{{ 'customer.addresses.add_new' | t }}</h2>
+          {% render 'address-form-fields', form: form, id_prefix: 'AddressNew' %}
+          <button type="submit" class="button button--full-width" style="margin-top: 2rem">
+            {{ 'customer.addresses.add' | t }}
+          </button>
+        {%- endform -%}
+      </div>
+
+      <div class="address-grid">
+        {%- paginate customer.addresses by 12 -%}
+          {%- for address in customer.addresses -%}
+            <div class="account-card">
+              {%- if address == customer.default_address -%}
+                <span class="badge badge--sale" style="margin-bottom: 1.2rem">{{ 'customer.addresses.default' | t }}</span>
+              {%- endif -%}
+              {{ address | format_address }}
+
+              <div style="display:flex; gap: 0.8rem; margin-top: 1.6rem">
+                <button type="button" class="button button--secondary button--small" data-address-toggle="AddressEditForm-{{ address.id }}" aria-expanded="false">
+                  {{ 'customer.addresses.edit' | t }}
+                </button>
+                {%- form 'customer_address', address -%}
+                  <button
+                    type="submit"
+                    class="button button--secondary button--small"
+                    formmethod="post"
+                    name="_method"
+                    value="delete"
+                    data-confirm-delete
+                  >
+                    {{ 'customer.addresses.delete' | t }}
+                  </button>
+                {%- endform -%}
+              </div>
+
+              <div id="AddressEditForm-{{ address.id }}" hidden style="margin-top: 2rem">
+                {%- form 'customer_address', address -%}
+                  <h3 class="h5" style="margin-bottom: 1.6rem">{{ 'customer.addresses.edit_address' | t }}</h3>
+                  {% render 'address-form-fields', form: form, id_prefix: address.id %}
+                  <label class="facets__label" style="margin-top: 1.2rem">
+                    {{ form.set_as_default_checkbox }}
+                    {{ 'customer.addresses.set_default' | t }}
+                  </label>
+                  <button type="submit" class="button button--full-width" style="margin-top: 1.6rem">
+                    {{ 'customer.addresses.update' | t }}
+                  </button>
+                {%- endform -%}
+              </div>
+            </div>
+          {%- endfor -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('click', function (event) {
+    var toggle = event.target.closest('[data-address-toggle]');
+    if (toggle) {
+      var target = document.getElementById(toggle.getAttribute('data-address-toggle'));
+      if (target) {
+        var isHidden = target.hasAttribute('hidden');
+        target.toggleAttribute('hidden');
+        toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      }
+    }
+    var del = event.target.closest('[data-confirm-delete]');
+    if (del && !window.confirm({{ 'customer.addresses.delete_confirm' | t | json }})) {
+      event.preventDefault();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Addresses",
+  "settings": []
+}
+{% endschema %}

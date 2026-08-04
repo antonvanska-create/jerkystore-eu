@@ -1,0 +1,39 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu-1": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "menu-2": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Information",
+            "menu": "footer"
+          }
+        },
+        "contact": {
+          "type": "text",
+          "settings": {
+            "heading": "Get in touch",
+            "text": "<p>Have a question? We're happy to help. Email us at <a href=\"mailto:support@jerky.store\">support@jerky.store</a> — we usually reply within 24 hours on business days.</p><p>Jerky Store Europe · We ship from Dresden, Germany</p>"
+          }
+        }
+      },
+      "block_order": ["menu-1", "menu-2", "contact"],
+      "settings": {
+        "show_newsletter": true,
+        "show_payment_icons": true,
+        "show_policy_links": true
+      }
+    }
+  },
+  "order": ["footer"]
+}

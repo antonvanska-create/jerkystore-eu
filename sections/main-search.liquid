@@ -1,0 +1,68 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section-header section-header--center">
+      <h1>{{ 'general.search.title' | t }}</h1>
+
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form" style="max-width: 56rem; margin: 2rem auto 0">
+        <div class="field">
+          <label class="visually-hidden" for="SearchPageInput">{{ 'general.search.title' | t }}</label>
+          <input
+            id="SearchPageInput"
+            class="field__input"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+        </div>
+        <button type="submit" class="button" aria-label="{{ 'general.search.submit' | t }}">
+          {% render 'icon', icon: 'search' %}
+        </button>
+      </form>
+
+      {%- if search.performed -%}
+        <p class="subtitle" style="margin-top: 1.6rem" id="CollectionCount">
+          {%- if search.results_count == 0 -%}
+            {{ 'search.no_results' | t: terms: search.terms }}
+          {%- else -%}
+            {{ 'search.results_with_count' | t: count: search.results_count, terms: search.terms }}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+
+    {%- if search.performed and search.results_count > 0 -%}
+      {%- paginate search.results by 24 -%}
+        <div id="ProductGridContainer">
+          <div class="card-grid card-grid--4">
+            {%- for item in search.results -%}
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {% render 'product-card', product: item, lazy: true %}
+                {%- when 'article' -%}
+                  {% render 'article-card', article: item, show_excerpt: true %}
+                {%- when 'page' -%}
+                  <div class="article-card">
+                    <div class="article-card__info">
+                      <span class="eyebrow">{{ 'search.page_result' | t }}</span>
+                      <h3 class="article-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h3>
+                      <p class="article-card__excerpt">{{ item.content | strip_html | truncate: 120 }}</p>
+                    </div>
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+          {% render 'pagination', paginate: paginate %}
+        </div>
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

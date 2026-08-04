@@ -1,0 +1,96 @@
+{%- comment -%}
+  Renders the filter sidebar for collection/search results.
+  Usage: {% render 'facets', results: collection %}
+{%- endcomment -%}
+<facet-filters-form class="facets-wrapper">
+  <form id="FacetFiltersForm">
+    {%- if results.terms -%}
+      <input type="hidden" name="q" value="{{ results.terms | escape }}">
+      <input type="hidden" name="options[prefix]" value="last">
+    {%- endif -%}
+    {%- if results.sort_by != blank -%}
+      <input type="hidden" name="sort_by" value="{{ results.sort_by }}">
+    {%- endif -%}
+
+    <div class="facets">
+      <div class="hidden-desktop" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem">
+        <span class="h4">{{ 'collections.filters.title' | t }}</span>
+        <button type="button" class="drawer__close" data-facets-toggle aria-label="{{ 'accessibility.close' | t }}">
+          {% render 'icon', icon: 'close' %}
+        </button>
+      </div>
+
+      {%- for filter in results.filters -%}
+        <details class="facets__group" data-index="{{ forloop.index }}" {% if filter.active_values.size > 0 or forloop.index <= 2 %}open{% endif %}>
+          <summary class="facets__summary">
+            <span>
+              {{ filter.label | escape }}
+              {%- if filter.active_values.size > 0 -%}
+                <span style="color: rgb(var(--color-accent))">({{ filter.active_values.size }})</span>
+              {%- endif -%}
+            </span>
+            {% render 'icon', icon: 'caret' %}
+          </summary>
+
+          {%- case filter.type -%}
+            {%- when 'boolean', 'list' -%}
+              <ul class="facets__list" role="list">
+                {%- for value in filter.values -%}
+                  <li>
+                    <label class="facets__label {% if value.count == 0 and value.active == false %}facets__label--disabled{% endif %}">
+                      <input
+                        type="checkbox"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        {% if value.active %}checked{% endif %}
+                        {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                      >
+                      <span>{{ value.label | escape }}</span>
+                      <span class="facets__count">({{ value.count }})</span>
+                    </label>
+                  </li>
+                {%- endfor -%}
+              </ul>
+
+            {%- when 'price_range' -%}
+              <div class="facets__price">
+                <div class="field">
+                  <label class="field__label" for="FacetPriceMin">{{ 'collections.filters.from' | t }}</label>
+                  <input
+                    id="FacetPriceMin"
+                    class="field__input"
+                    name="{{ filter.min_value.param_name }}"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="{{ filter.range_max | money_without_currency | remove: ',' }}"
+                    placeholder="0"
+                    {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %}
+                  >
+                </div>
+                <span>&ndash;</span>
+                <div class="field">
+                  <label class="field__label" for="FacetPriceMax">{{ 'collections.filters.to' | t }}</label>
+                  <input
+                    id="FacetPriceMax"
+                    class="field__input"
+                    name="{{ filter.max_value.param_name }}"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="{{ filter.range_max | money_without_currency | remove: ',' }}"
+                    placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}"
+                    {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %}
+                  >
+                </div>
+              </div>
+          {%- endcase -%}
+        </details>
+      {%- endfor -%}
+
+      <noscript>
+        <button type="submit" class="button button--small" style="margin-top:1.6rem">{{ 'collections.filters.apply' | t }}</button>
+      </noscript>
+    </div>
+  </form>
+</facet-filters-form>

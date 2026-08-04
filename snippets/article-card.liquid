@@ -1,0 +1,49 @@
+{%- comment -%}
+  Renders a blog article card.
+  Usage: {% render 'article-card', article: article, show_excerpt: true %}
+{%- endcomment -%}
+<article class="article-card scroll-trigger">
+  {%- if article.image -%}
+    <a href="{{ article.url }}" class="article-card__image" tabindex="-1" aria-hidden="true">
+      <div class="media media--landscape">
+        <img
+          src="{{ article.image | image_url: width: 600 }}"
+          srcset="{{ article.image | image_url: width: 400 }} 400w, {{ article.image | image_url: width: 600 }} 600w, {{ article.image | image_url: width: 900 }} 900w"
+          sizes="(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw"
+          alt="{{ article.image.alt | default: article.title | escape }}"
+          width="{{ article.image.width }}"
+          height="{{ article.image.height }}"
+          loading="lazy"
+        >
+      </div>
+    </a>
+  {%- endif -%}
+
+  <div class="article-card__info">
+    <div class="article-card__meta">
+      <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+        {{- article.published_at | time_tag: format: 'date' -}}
+      </time>
+      {%- if article.tags.size > 0 -%}
+        <span>{{ article.tags.first }}</span>
+      {%- endif -%}
+    </div>
+
+    <h3 class="article-card__title">
+      <a href="{{ article.url }}">{{ article.title | escape }}</a>
+    </h3>
+
+    {%- if show_excerpt -%}
+      <p class="article-card__excerpt">
+        {{ article.excerpt_or_content | strip_html | truncate: 140 }}
+      </p>
+    {%- endif -%}
+
+    <div class="article-card__footer">
+      <span class="link-arrow">
+        {{ 'blogs.article.read_more' | t }}
+        {% render 'icon', icon: 'arrow-right', class: 'icon--small' %}
+      </span>
+    </div>
+  </div>
+</article>

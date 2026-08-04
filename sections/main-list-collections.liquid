@@ -1,0 +1,68 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section-header section-header--center">
+      {%- liquid
+        assign list_title = section.settings.title
+        if list_title == blank
+          assign list_title = 'collections.general.list_title' | t
+        endif
+      -%}
+      <h1>{{ list_title | escape }}</h1>
+    </div>
+
+    {%- paginate collections by 24 -%}
+      <div class="card-grid card-grid--4">
+        {%- for collection in collections -%}
+          <a href="{{ collection.url }}" class="collection-tile scroll-trigger">
+            <div class="media media--square">
+              {%- if collection.image -%}
+                <img
+                  src="{{ collection.image | image_url: width: 600 }}"
+                  alt="{{ collection.image.alt | default: collection.title | escape }}"
+                  width="{{ collection.image.width }}"
+                  height="{{ collection.image.height }}"
+                  loading="lazy"
+                >
+              {%- elsif collection.products.first.featured_media -%}
+                {%- assign fallback_media = collection.products.first.featured_media -%}
+                <img
+                  src="{{ fallback_media | image_url: width: 600 }}"
+                  alt="{{ collection.title | escape }}"
+                  width="{{ fallback_media.width }}"
+                  height="{{ fallback_media.height }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="collection-tile__overlay"></div>
+            <div class="collection-tile__content">
+              <div>
+                <div class="collection-tile__title">{{ collection.title | escape }}</div>
+                <div class="collection-tile__count">{{ 'collections.general.product_count' | t: count: collection.products_count }}</div>
+              </div>
+              <span class="collection-tile__icon">
+                {% render 'icon', icon: 'arrow-right', class: 'icon--small' %}
+              </span>
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    }
+  ]
+}
+{% endschema %}

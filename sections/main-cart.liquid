@@ -1,0 +1,68 @@
+<section class="section" data-cart-page data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="section-header">
+      <h1>{{ 'cart.general.title' | t }}</h1>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-page">
+        <div>
+          {% render 'cart-line-items' %}
+        </div>
+
+        <div class="cart-page__summary">
+          {% render 'free-shipping-bar' %}
+
+          {%- if settings.cart_show_note -%}
+            <details class="cart-note" {% if cart.note != blank %}open{% endif %}>
+              <summary class="accordion__summary">
+                {{ 'cart.general.note' | t }}
+                {% render 'icon', icon: 'caret' %}
+              </summary>
+              <textarea
+                name="note"
+                form="CartPageForm"
+                placeholder="{{ 'cart.general.note_placeholder' | t }}"
+                aria-label="{{ 'cart.general.note' | t }}"
+              >{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+
+          <div class="cart-footer__subtotal">
+            <span>{{ 'cart.general.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <p class="cart-footer__note" style="color: rgb(var(--color-success))">
+                {{ discount.title }} (-{{ discount.total_allocated_amount | money }})
+              </p>
+            {%- endfor -%}
+          {%- endif -%}
+
+          <p class="cart-footer__note">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+
+          <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="cart-footer__buttons">
+            <button type="submit" name="checkout" class="button button--full-width">
+              {{ 'cart.general.checkout' | t }}
+            </button>
+          </form>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="cart-empty">
+        {% render 'icon', icon: 'cart', class: 'icon--large' %}
+        <p class="h4">{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.general.continue_shopping' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

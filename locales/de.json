@@ -1,0 +1,321 @@
+{
+  "accessibility": {
+    "skip_to_text": "Zum Inhalt springen",
+    "close": "Schließen",
+    "refresh_page": "Eine Auswahl führt zu einer vollständigen Aktualisierung der Seite.",
+    "link_messages": {
+      "new_window": "Wird in einem neuen Fenster geöffnet."
+    }
+  },
+  "general": {
+    "meta": {
+      "tags": "Getaggt mit \"{{ tags }}\"",
+      "page": "Seite {{ page }}"
+    },
+    "404": {
+      "title": "Seite nicht gefunden",
+      "subtext": "Das Jerky, das du suchst, wurde aufgegessen — oder diese Seite gab es nie.",
+      "link": "Alle Produkte ansehen"
+    },
+    "pagination": {
+      "label": "Seitennummerierung",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "page": "Seite {{ number }}"
+    },
+    "password_page": {
+      "title": "Hier entsteht etwas Leckeres",
+      "password": "Passwort",
+      "submit": "Öffnen",
+      "admin_hint": "Shop-Inhaber können sich im Admin anmelden, um den Shop zu verwalten."
+    },
+    "search": {
+      "title": "Suche",
+      "placeholder": "Jerky, Biltong, Marken suchen…",
+      "submit": "Suchen"
+    },
+    "share": {
+      "title": "Teilen"
+    },
+    "slider": {
+      "previous": "Vorherige Ansicht",
+      "next": "Nächste Ansicht"
+    },
+    "newsletter": {
+      "heading": "Newsletter",
+      "email_placeholder": "Deine E-Mail-Adresse",
+      "submit": "Abonnieren",
+      "success": "Danke für deine Anmeldung! Dein Willkommensrabatt wartet in deinem Postfach."
+    }
+  },
+  "sections": {
+    "announcement": {
+      "label": "Ankündigung"
+    },
+    "header": {
+      "menu": "Menü",
+      "main_navigation": "Hauptnavigation",
+      "view_all": "Alle anzeigen"
+    },
+    "footer": {
+      "payment_methods": "Zahlungsarten",
+      "rights": "Alle Rechte vorbehalten."
+    },
+    "featured_collection": {
+      "view_all": "Alle anzeigen"
+    }
+  },
+  "onboarding": {
+    "product_title": "Beispielprodukt",
+    "blog_title": "Blogbeitrag-Titel",
+    "blog_excerpt": "Schreibe über Jerky-Wissen, Rezepte, Lagerungstipps oder Markenneuheiten."
+  },
+  "blogs": {
+    "general": {
+      "eyebrow": "Blog",
+      "all_posts": "Alle Beiträge",
+      "view_all": "Alle Beiträge ansehen"
+    },
+    "article": {
+      "by_author": "von {{ author }}",
+      "read_more": "Weiterlesen"
+    },
+    "comments": {
+      "title": {
+        "one": "{{ count }} Kommentar",
+        "other": "{{ count }} Kommentare"
+      },
+      "form_title": "Kommentar hinterlassen",
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Kommentar",
+      "post": "Kommentar senden",
+      "success": "Dein Kommentar wurde erfolgreich veröffentlicht!",
+      "success_moderated": "Dein Kommentar wurde übermittelt und wird nach Freigabe sichtbar."
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Dein Warenkorb",
+      "empty": "Dein Warenkorb ist leer",
+      "continue_shopping": "Weiter einkaufen",
+      "subtotal": "Zwischensumme",
+      "checkout": "Zur Kasse",
+      "view_cart": "Warenkorb ansehen",
+      "note": "Bestellnotiz / Geschenknachricht",
+      "note_placeholder": "Notiz oder Geschenknachricht zur Bestellung hinzufügen",
+      "taxes_and_shipping_at_checkout": "Inkl. MwSt. Versand wird an der Kasse berechnet.",
+      "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+    },
+    "items": {
+      "quantity": "Menge",
+      "increase_quantity": "Menge für {{ title }} erhöhen",
+      "decrease_quantity": "Menge für {{ title }} verringern",
+      "remove": "{{ title }} entfernen"
+    },
+    "free_shipping": {
+      "remaining_html": "Noch {{ amount }} bis zum kostenlosen Versand",
+      "reached": "Glückwunsch! Du erhältst kostenlosen Versand."
+    }
+  },
+  "collections": {
+    "general": {
+      "list_title": "Kategorien",
+      "product_count": {
+        "one": "{{ count }} Produkt",
+        "other": "{{ count }} Produkte"
+      },
+      "no_matches": "Keine Produkte gefunden",
+      "no_matches_hint": "Entferne einen Filter oder ändere deine Suche."
+    },
+    "sorting": {
+      "title": "Sortieren nach"
+    },
+    "filters": {
+      "title": "Filter",
+      "apply": "Filter anwenden",
+      "clear_all": "Alle löschen",
+      "from": "Von",
+      "to": "Bis"
+    }
+  },
+  "search": {
+    "no_results": "Keine Ergebnisse für \"{{ terms }}\". Prüfe die Schreibweise oder probiere ein anderes Wort.",
+    "results_with_count": {
+      "one": "{{ count }} Ergebnis für \"{{ terms }}\"",
+      "other": "{{ count }} Ergebnisse für \"{{ terms }}\""
+    },
+    "page_result": "Seite"
+  },
+  "contact": {
+    "form": {
+      "name": "Name",
+      "email": "E-Mail",
+      "company": "Firma",
+      "phone": "Telefon",
+      "message": "Nachricht",
+      "send": "Nachricht senden",
+      "success": "Danke für deine Nachricht. Wir melden uns an Werktagen innerhalb von 24 Stunden.",
+      "error": "Bitte überprüfe das Formular und versuche es erneut."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "In den Warenkorb",
+      "added": "Zum Warenkorb hinzugefügt",
+      "sold_out": "Ausverkauft",
+      "unavailable": "Nicht verfügbar",
+      "choose_options": "Optionen wählen",
+      "quantity": "Menge",
+      "increase_quantity": "Menge erhöhen",
+      "decrease_quantity": "Menge verringern",
+      "heat_level": "Schärfegrad",
+      "save_badge": "{{ amount }}% sparen",
+      "rating_label": "Bewertet mit {{ rating }} von {{ max }} Sternen",
+      "reviews_count": {
+        "one": "{{ count }} Bewertung",
+        "other": "{{ count }} Bewertungen"
+      },
+      "inventory_in_stock": "Auf Lager — schneller Versand",
+      "inventory_low": {
+        "one": "Nur noch {{ count }} auf Lager",
+        "other": "Nur noch {{ count }} auf Lager"
+      },
+      "inventory_backorder": "Auf Nachbestellung verfügbar",
+      "media": {
+        "load_media": "Bild {{ index }} laden"
+      },
+      "taste": {
+        "title": "Taste-o-Meter",
+        "saltiness": "Salzigkeit",
+        "sweetness": "Süße",
+        "softness": "Zartheit",
+        "spiciness": "Schärfe"
+      },
+      "price": {
+        "from_price_html": "ab {{ price }}",
+        "regular_price": "Regulärer Preis",
+        "sale_price": "Angebotspreis",
+        "unit_price": "Grundpreis",
+        "taxes_included": "Inkl. MwSt.",
+        "taxes_excluded": "Exkl. MwSt.",
+        "shipping_policy": "Versand wird an der Kasse berechnet."
+      }
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Konto",
+      "welcome": "Willkommen zurück, {{ name }}",
+      "details": "Kontodetails",
+      "view_addresses": "Adressen ansehen",
+      "return": "Zurück zum Konto",
+      "log_out": "Abmelden"
+    },
+    "login": {
+      "title": "Anmelden",
+      "subtext": "Willkommen zurück im Jerky Store.",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "forgot_password": "Passwort vergessen?",
+      "new_customer": "Neu hier?",
+      "create_account": "Konto erstellen"
+    },
+    "recover_password": {
+      "title": "Passwort zurücksetzen",
+      "subtext": "Wir senden dir eine E-Mail zum Zurücksetzen deines Passworts.",
+      "submit": "Link senden",
+      "success": "Falls die E-Mail-Adresse bei uns registriert ist, erhältst du in Kürze eine E-Mail mit Anweisungen."
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "subtext": "Bestellungen verfolgen, Prämien sammeln und schneller bezahlen.",
+      "first_name": "Vorname",
+      "last_name": "Nachname",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "submit": "Konto erstellen",
+      "already_have_account": "Du hast bereits ein Konto?"
+    },
+    "reset_password": {
+      "title": "Neues Passwort wählen",
+      "subtext": "Gib ein neues Passwort für {{ email }} ein",
+      "password": "Neues Passwort",
+      "password_confirm": "Neues Passwort bestätigen",
+      "submit": "Passwort zurücksetzen"
+    },
+    "activate_account": {
+      "title": "Konto aktivieren",
+      "subtext": "Erstelle dein Passwort, um dein Konto zu aktivieren.",
+      "password": "Passwort",
+      "password_confirm": "Passwort bestätigen",
+      "submit": "Konto aktivieren",
+      "decline": "Einladung ablehnen"
+    },
+    "orders": {
+      "title": "Bestellverlauf",
+      "order_number": "Bestellung",
+      "date": "Datum",
+      "payment_status": "Zahlung",
+      "fulfillment_status": "Versandstatus",
+      "total": "Gesamt",
+      "none": "Du hast noch keine Bestellungen aufgegeben."
+    },
+    "order": {
+      "title": "Bestellung {{ name }}",
+      "date_html": "Aufgegeben am {{ date }}",
+      "cancelled_html": "Bestellung storniert am {{ date }}.",
+      "cancelled_reason": "Grund: {{ reason }}",
+      "product": "Produkt",
+      "price": "Preis",
+      "quantity": "Menge",
+      "total": "Gesamt",
+      "subtotal": "Zwischensumme",
+      "discount": "Rabatt",
+      "shipping": "Versand",
+      "tax": "Steuern",
+      "payment_status": "Zahlungsstatus",
+      "fulfillment_status": "Versandstatus",
+      "billing_address": "Rechnungsadresse",
+      "shipping_address": "Lieferadresse"
+    },
+    "addresses": {
+      "title": "Adressen",
+      "add_new": "Neue Adresse hinzufügen",
+      "add": "Adresse hinzufügen",
+      "edit": "Bearbeiten",
+      "edit_address": "Adresse bearbeiten",
+      "update": "Adresse aktualisieren",
+      "delete": "Löschen",
+      "delete_confirm": "Möchtest du diese Adresse wirklich löschen?",
+      "default": "Standard",
+      "set_default": "Als Standardadresse festlegen",
+      "none": "Noch keine Adressen gespeichert.",
+      "first_name": "Vorname",
+      "last_name": "Nachname",
+      "company": "Firma",
+      "address1": "Adresse",
+      "address2": "Wohnung, Zimmer usw.",
+      "city": "Stadt",
+      "zip": "Postleitzahl",
+      "country": "Land",
+      "province": "Bundesland / Region",
+      "phone": "Telefon"
+    }
+  },
+  "localization": {
+    "country_label": "Land/Region",
+    "language_label": "Sprache"
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Hier ist dein Geschenkgutschein über {{ value }} für {{ shop }}!",
+      "subtext": "Dein Geschenkgutschein",
+      "expired": "Abgelaufen",
+      "expires_on": "Gültig bis {{ date }}",
+      "shop_link": "Jetzt einkaufen",
+      "print": "Gutschein drucken"
+    }
+  }
+}

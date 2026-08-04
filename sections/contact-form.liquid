@@ -1,0 +1,184 @@
+<section class="section" id="contact">
+  <div class="page-width">
+    <div class="contact-layout">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        <h2>{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="rte subtitle" style="margin-top: 1.2rem">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        <div class="contact-info" style="margin-top: 2.4rem">
+          {%- if section.settings.email != blank -%}
+            <div class="contact-info__item">
+              {% render 'icon', icon: 'mail' %}
+              <a class="link" href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.phone != blank -%}
+            <div class="contact-info__item">
+              {% render 'icon', icon: 'phone' %}
+              <a class="link" href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone }}</a>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.address != blank -%}
+            <div class="contact-info__item">
+              {% render 'icon', icon: 'map-pin' %}
+              <div>{{ section.settings.address }}</div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        {%- form 'contact' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-status form-status--success">{{ 'contact.form.success' | t }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="form-status form-status--error">
+              {{ 'contact.form.error' | t }}
+            </div>
+          {%- endif -%}
+
+          <div class="form__row form__row--half">
+            <div class="field">
+              <label class="field__label" for="ContactName-{{ section.id }}">{{ 'contact.form.name' | t }}</label>
+              <input
+                class="field__input"
+                type="text"
+                id="ContactName-{{ section.id }}"
+                name="contact[{{ 'contact.form.name' | t }}]"
+                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                autocomplete="name"
+              >
+            </div>
+            <div class="field">
+              <label class="field__label" for="ContactEmail-{{ section.id }}">{{ 'contact.form.email' | t }} *</label>
+              <input
+                class="field__input"
+                type="email"
+                id="ContactEmail-{{ section.id }}"
+                name="contact[email]"
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          {%- if section.settings.show_company_field -%}
+            <div class="field" style="margin-top: 1.6rem">
+              <label class="field__label" for="ContactCompany-{{ section.id }}">{{ 'contact.form.company' | t }}</label>
+              <input
+                class="field__input"
+                type="text"
+                id="ContactCompany-{{ section.id }}"
+                name="contact[{{ 'contact.form.company' | t }}]"
+                autocomplete="organization"
+              >
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_phone_field -%}
+            <div class="field" style="margin-top: 1.6rem">
+              <label class="field__label" for="ContactPhone-{{ section.id }}">{{ 'contact.form.phone' | t }}</label>
+              <input
+                class="field__input"
+                type="tel"
+                id="ContactPhone-{{ section.id }}"
+                name="contact[{{ 'contact.form.phone' | t }}]"
+                autocomplete="tel"
+              >
+            </div>
+          {%- endif -%}
+
+          <div class="field" style="margin-top: 1.6rem">
+            <label class="field__label" for="ContactMessage-{{ section.id }}">{{ 'contact.form.message' | t }} *</label>
+            <textarea
+              class="field__input"
+              id="ContactMessage-{{ section.id }}"
+              name="contact[body]"
+              required
+            >{{ form.body }}</textarea>
+          </div>
+
+          {%- liquid
+            assign submit_label = section.settings.submit_label
+            if submit_label == blank
+              assign submit_label = 'contact.form.send' | t
+            endif
+          -%}
+          <button type="submit" class="button" style="margin-top: 2rem">
+            {{ submit_label | escape }}
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get in touch"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Questions about an order, our products or a partnership? We usually reply within one business day.</p>"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email address",
+      "default": "support@jerky.store"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone number"
+    },
+    {
+      "type": "richtext",
+      "id": "address",
+      "label": "Address"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_company_field",
+      "label": "Show company field",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone_field",
+      "label": "Show phone field",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

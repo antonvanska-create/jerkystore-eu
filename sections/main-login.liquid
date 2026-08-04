@@ -1,0 +1,97 @@
+<section class="section">
+  <div class="page-width">
+    <div class="customer">
+      <div class="customer__header">
+        <h1>{{ 'customer.login.title' | t }}</h1>
+        <p class="subtitle">{{ 'customer.login.subtext' | t }}</p>
+      </div>
+
+      {%- form 'customer_login', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}
+          <div class="form-status form-status--error" tabindex="-1" autofocus>
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div class="field">
+          <label class="field__label" for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+          <input
+            class="field__input"
+            type="email"
+            name="customer[email]"
+            id="CustomerEmail"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="off"
+            required
+          >
+        </div>
+
+        {%- if form.password_needed -%}
+          <div class="field">
+            <label class="field__label" for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+            <input
+              class="field__input"
+              type="password"
+              name="customer[password]"
+              id="CustomerPassword"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+        {%- endif -%}
+
+        <button type="submit" class="button button--full-width" style="margin-top: 2rem">
+          {{ 'customer.login.submit' | t }}
+        </button>
+      {%- endform -%}
+
+      <div class="customer__links">
+        <a class="link" href="#recover">{{ 'customer.login.forgot_password' | t }}</a>
+        <span>
+          {{ 'customer.login.new_customer' | t }}
+          <a class="link" href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+        </span>
+      </div>
+
+      <div id="recover" style="margin-top: 4rem">
+        <div class="customer__header">
+          <h2 class="h3">{{ 'customer.recover_password.title' | t }}</h2>
+          <p class="subtitle">{{ 'customer.recover_password.subtext' | t }}</p>
+        </div>
+
+        {%- form 'recover_customer_password' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-status form-status--success">{{ 'customer.recover_password.success' | t }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="form-status form-status--error">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+
+          <div class="field">
+            <label class="field__label" for="RecoverEmail">{{ 'customer.login.email' | t }}</label>
+            <input
+              class="field__input"
+              type="email"
+              name="email"
+              id="RecoverEmail"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <button type="submit" class="button button--secondary button--full-width" style="margin-top: 2rem">
+            {{ 'customer.recover_password.submit' | t }}
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Login",
+  "settings": []
+}
+{% endschema %}

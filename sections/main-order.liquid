@@ -1,0 +1,106 @@
+<section class="section">
+  <div class="page-width">
+    <div class="customer customer--wide">
+      <div class="customer__header">
+        <h1>{{ 'customer.order.title' | t: name: order.name }}</h1>
+        {%- assign order_date = order.created_at | date: format: 'abbreviated_date' -%}
+        <p class="subtitle">{{ 'customer.order.date_html' | t: date: order_date }}</p>
+        <p style="margin-top: 0.8rem">
+          <a class="link" href="{{ routes.account_url }}">{{ 'customer.account.return' | t }}</a>
+        </p>
+      </div>
+
+      {%- if order.cancelled -%}
+        {%- assign cancelled_date = order.cancelled_at | date: format: 'abbreviated_date' -%}
+        <div class="form-status form-status--error">
+          {{ 'customer.order.cancelled_html' | t: date: cancelled_date }}
+          {{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason_label }}
+        </div>
+      {%- endif -%}
+
+      <div class="account-card" style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ 'customer.order.product' | t }}</th>
+              <th>{{ 'customer.order.price' | t }}</th>
+              <th>{{ 'customer.order.quantity' | t }}</th>
+              <th>{{ 'customer.order.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for line_item in order.line_items -%}
+              <tr>
+                <td>
+                  {%- if line_item.url != blank -%}
+                    <a class="link" href="{{ line_item.url }}">{{ line_item.title }}</a>
+                  {%- else -%}
+                    {{ line_item.title }}
+                  {%- endif -%}
+                  {%- if line_item.sku != blank -%}
+                    <br><span class="text-subdued" style="font-size:1.3rem">{{ line_item.sku }}</span>
+                  {%- endif -%}
+                </td>
+                <td>{{ line_item.final_price | money }}</td>
+                <td>{{ line_item.quantity }}</td>
+                <td>{{ line_item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">{{ 'customer.order.subtotal' | t }}</td>
+              <td>{{ order.line_items_subtotal_price | money }}</td>
+            </tr>
+            {%- for discount_application in order.discount_applications -%}
+              <tr>
+                <td colspan="3">{{ 'customer.order.discount' | t }} ({{ discount_application.title }})</td>
+                <td>-{{ discount_application.total_allocated_amount | money }}</td>
+              </tr>
+            {%- endfor -%}
+            {%- for shipping_method in order.shipping_methods -%}
+              <tr>
+                <td colspan="3">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</td>
+                <td>{{ shipping_method.price | money }}</td>
+              </tr>
+            {%- endfor -%}
+            {%- for tax_line in order.tax_lines -%}
+              <tr>
+                <td colspan="3">{{ 'customer.order.tax' | t }} ({{ tax_line.title }} {{ tax_line.rate | times: 100 }}%)</td>
+                <td>{{ tax_line.price | money }}</td>
+              </tr>
+            {%- endfor -%}
+            <tr>
+              <td colspan="3"><strong>{{ 'customer.order.total' | t }}</strong></td>
+              <td><strong>{{ order.total_price | money }}</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="account-grid" style="margin-top: 3.2rem">
+        <div class="account-card">
+          <h2 class="h4" style="margin-bottom: 1.2rem">{{ 'customer.order.billing_address' | t }}</h2>
+          <p class="text-subdued" style="font-size:1.4rem; margin-bottom: 1.2rem">
+            {{ 'customer.order.payment_status' | t }}: {{ order.financial_status_label }}
+          </p>
+          {{ order.billing_address | format_address }}
+        </div>
+        <div class="account-card">
+          <h2 class="h4" style="margin-bottom: 1.2rem">{{ 'customer.order.shipping_address' | t }}</h2>
+          <p class="text-subdued" style="font-size:1.4rem; margin-bottom: 1.2rem">
+            {{ 'customer.order.fulfillment_status' | t }}: {{ order.fulfillment_status_label }}
+          </p>
+          {{ order.shipping_address | format_address }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order",
+  "settings": []
+}
+{% endschema %}

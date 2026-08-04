@@ -1,0 +1,577 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<section class="section">
+  <div class="page-width">
+    <div class="product" data-product-container>
+      <div class="product__media-wrapper">
+        <div class="product__media-main">
+          {%- if product.media.size > 0 -%}
+            {%- for media in product.media -%}
+              <div
+                class="media media--square"
+                data-media-main
+                data-media-id="{{ media.id }}"
+                {% unless forloop.first %}hidden{% endunless %}
+              >
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    <img
+                      src="{{ media | image_url: width: 800 }}"
+                      srcset="{{ media | image_url: width: 500 }} 500w, {{ media | image_url: width: 800 }} 800w, {{ media | image_url: width: 1200 }} 1200w"
+                      sizes="(min-width: 990px) 50vw, 100vw"
+                      alt="{{ media.alt | default: product.title | escape }}"
+                      width="{{ media.width }}"
+                      height="{{ media.height }}"
+                      {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                    >
+                  {%- when 'video' -%}
+                    {{ media | video_tag: autoplay: false, loop: false, controls: true, muted: false }}
+                  {%- when 'external_video' -%}
+                    {{ media | external_video_tag }}
+                  {%- else -%}
+                    {{ media | media_tag }}
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="media media--square">
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <div class="product__media-list" role="list">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                class="product__media-thumb"
+                data-media-thumb
+                data-media-id="{{ media.id }}"
+                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-label="{{ 'products.product.media.load_media' | t: index: forloop.index }}"
+              >
+                <div class="media media--square">
+                  <img
+                    src="{{ media.preview_image | image_url: width: 160 }}"
+                    alt=""
+                    width="80"
+                    height="80"
+                    loading="lazy"
+                  >
+                </div>
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product__info">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+
+            {%- when 'title' -%}
+              <div {{ block.shopify_attributes }}>
+                {%- if product.vendor != blank and block.settings.show_vendor -%}
+                  <span class="product__vendor">{{ product.vendor | escape }}</span>
+                {%- endif -%}
+                <h1 class="product__title">{{ product.title | escape }}</h1>
+                {%- if product.metafields.reviews.rating.value != blank -%}
+                  {%- assign rating_value = product.metafields.reviews.rating.value.rating | times: 1.0 -%}
+                  {%- assign rating_max = product.metafields.reviews.rating.value.scale_max | default: 5 | times: 1.0 -%}
+                  {%- assign rating_percent = rating_value | divided_by: rating_max | times: 100 -%}
+                  <div class="rating product__rating" aria-label="{{ 'products.product.rating_label' | t: rating: rating_value, max: rating_max }}">
+                    <span class="rating__stars" style="--rating-percent: {{ rating_percent | round: 1 }}%" aria-hidden="true"></span>
+                    <span>{{ 'products.product.reviews_count' | t: count: product.metafields.reviews.rating_count.value | default: 0 }}</span>
+                  </div>
+                {%- endif -%}
+              </div>
+
+            {%- when 'price' -%}
+              <div {{ block.shopify_attributes }}>
+                {% render 'price', product: product, use_variant: true, show_unit_price: true, show_tax_note: true, price_class: 'price--large' %}
+              </div>
+
+            {%- when 'heat_level' -%}
+              {%- liquid
+                assign heat_key = block.settings.metafield_key | default: 'custom.heat_level'
+                assign heat_parts = heat_key | split: '.'
+                assign heat_value = product.metafields[heat_parts[0]][heat_parts[1]].value | times: 1
+              -%}
+              {%- if heat_value > 0 -%}
+                <div class="heat-level" {{ block.shopify_attributes }} aria-label="{{ 'products.product.heat_level' | t }}: {{ heat_value }}/5">
+                  <span class="text-subdued" style="font-size:1.3rem; margin-right:0.4rem">{{ 'products.product.heat_level' | t }}:</span>
+                  {%- for i in (1..5) -%}
+                    {%- liquid
+                      assign flame_class = ''
+                      if heat_value >= i
+                        assign flame_class = 'is-active'
+                      endif
+                    -%}
+                    {% render 'icon', icon: 'flame-filled', class: flame_class %}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+            {%- when 'taste_meter' -%}
+              {%- liquid
+                assign keys = block.settings.saltiness_key | append: ',' | append: block.settings.sweetness_key | append: ',' | append: block.settings.softness_key | append: ',' | append: block.settings.spiciness_key
+                assign key_list = keys | split: ','
+                assign label_salt = 'products.product.taste.saltiness' | t
+                assign label_sweet = 'products.product.taste.sweetness' | t
+                assign label_soft = 'products.product.taste.softness' | t
+                assign label_spice = 'products.product.taste.spiciness' | t
+                assign labels = label_salt | append: '||' | append: label_sweet | append: '||' | append: label_soft | append: '||' | append: label_spice
+                assign label_list = labels | split: '||'
+                assign has_taste = false
+                for key in key_list
+                  assign parts = key | strip | split: '.'
+                  assign v = product.metafields[parts[0]][parts[1]].value | times: 1
+                  if v > 0
+                    assign has_taste = true
+                  endif
+                endfor
+              -%}
+              {%- if has_taste -%}
+                <div class="taste-meter" {{ block.shopify_attributes }}>
+                  <span class="variant-picker__label">{{ 'products.product.taste.title' | t }}</span>
+                  {%- for key in key_list -%}
+                    {%- liquid
+                      assign parts = key | strip | split: '.'
+                      assign v = product.metafields[parts[0]][parts[1]].value | times: 1
+                      if v > 100
+                        assign v = 100
+                      endif
+                    -%}
+                    {%- if v > 0 -%}
+                      <div class="taste-meter__row">
+                        <span class="taste-meter__label">{{ label_list[forloop.index0] }}</span>
+                        <div class="taste-meter__track">
+                          <div class="taste-meter__fill" style="width: {{ v }}%"></div>
+                        </div>
+                        <span class="taste-meter__value">{{ v }}%</span>
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                <div class="product__description rte" {{ block.shopify_attributes }}>
+                  {{ product.description }}
+                </div>
+              {%- endif -%}
+
+            {%- when 'variant_picker' -%}
+              {%- unless product.has_only_default_variant -%}
+                <variant-picker {{ block.shopify_attributes }}>
+                  {%- for option in product.options_with_values -%}
+                    <fieldset class="variant-picker" style="border:none">
+                      <legend class="variant-picker__label">
+                        {{ option.name }}:
+                        <span class="variant-picker__label-value" data-selected-value>{{ option.selected_value }}</span>
+                      </legend>
+                      <div class="variant-picker__options">
+                        {%- for value in option.values -%}
+                          <div class="variant-pill">
+                            <input
+                              type="radio"
+                              id="Option-{{ section.id }}-{{ option.position }}-{{ forloop.index }}"
+                              name="options[{{ option.name | escape }}]"
+                              value="{{ value | escape }}"
+                              {% if option.selected_value == value %}checked{% endif %}
+                            >
+                            <label for="Option-{{ section.id }}-{{ option.position }}-{{ forloop.index }}">
+                              {{ value }}
+                            </label>
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endfor -%}
+                  <script type="application/json" data-variants-json>
+                    {{ product.variants | json }}
+                  </script>
+                </variant-picker>
+              {%- endunless -%}
+
+            {%- when 'buy_buttons' -%}
+              <product-form class="product__form" {{ block.shopify_attributes }}>
+                {%- form 'product', product, id: 'ProductForm', novalidate: 'novalidate' -%}
+                  <input type="hidden" name="id" value="{{ current_variant.id }}" disabled>
+
+                  <div class="product__buy-buttons">
+                    {%- if block.settings.show_quantity -%}
+                      <div>
+                        <label class="variant-picker__label" for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
+                        <div class="product__buy-row">
+                          <quantity-input class="quantity">
+                            <button type="button" name="minus" aria-label="{{ 'products.product.decrease_quantity' | t }}">
+                              {% render 'icon', icon: 'minus', class: 'icon--small' %}
+                            </button>
+                            <input
+                              id="Quantity-{{ section.id }}"
+                              class="quantity__input"
+                              type="number"
+                              name="quantity"
+                              value="1"
+                              min="1"
+                            >
+                            <button type="button" name="plus" aria-label="{{ 'products.product.increase_quantity' | t }}">
+                              {% render 'icon', icon: 'plus', class: 'icon--small' %}
+                            </button>
+                          </quantity-input>
+
+                          <button
+                            type="submit"
+                            name="add"
+                            class="button product-form__submit"
+                            data-add-to-cart
+                            {% unless current_variant.available %}disabled aria-disabled="true"{% endunless %}
+                          >
+                            {% render 'icon', icon: 'cart', class: 'icon--small' %}
+                            <span data-add-to-cart-text>
+                              {%- if current_variant.available -%}
+                                {{ 'products.product.add_to_cart' | t }}
+                              {%- else -%}
+                                {{ 'products.product.sold_out' | t }}
+                              {%- endif -%}
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+                    {%- else -%}
+                      <button
+                        type="submit"
+                        name="add"
+                        class="button button--full-width"
+                        data-add-to-cart
+                        {% unless current_variant.available %}disabled aria-disabled="true"{% endunless %}
+                      >
+                        {% render 'icon', icon: 'cart', class: 'icon--small' %}
+                        <span data-add-to-cart-text>
+                          {%- if current_variant.available -%}
+                            {{ 'products.product.add_to_cart' | t }}
+                          {%- else -%}
+                            {{ 'products.product.sold_out' | t }}
+                          {%- endif -%}
+                        </span>
+                      </button>
+                    {%- endif -%}
+
+                    {%- if block.settings.show_dynamic_checkout -%}
+                      {{ form | payment_button }}
+                    {%- endif -%}
+
+                    <span class="form-status form-status--error" data-form-error hidden></span>
+                  </div>
+                {%- endform -%}
+              </product-form>
+
+            {%- when 'inventory' -%}
+              {%- liquid
+                assign inv_qty = current_variant.inventory_quantity
+                assign inv_policy = current_variant.inventory_policy
+                assign inv_managed = current_variant.inventory_management
+              -%}
+              <div {{ block.shopify_attributes }}>
+                {%- if current_variant.available == false -%}
+                  <span class="product__inventory product__inventory--out">{{ 'products.product.sold_out' | t }}</span>
+                {%- elsif inv_managed and inv_qty > 0 and inv_qty <= block.settings.low_threshold -%}
+                  <span class="product__inventory product__inventory--low">{{ 'products.product.inventory_low' | t: count: inv_qty }}</span>
+                {%- elsif inv_managed and inv_qty <= 0 and inv_policy == 'continue' -%}
+                  <span class="product__inventory product__inventory--low">{{ 'products.product.inventory_backorder' | t }}</span>
+                {%- else -%}
+                  <span class="product__inventory">{{ 'products.product.inventory_in_stock' | t }}</span>
+                {%- endif -%}
+              </div>
+
+            {%- when 'usps' -%}
+              <div class="product__usps" {{ block.shopify_attributes }}>
+                {%- if block.settings.usp_1 != blank -%}
+                  <span class="product__usp">{% render 'icon', icon: block.settings.usp_1_icon %} {{ block.settings.usp_1 | escape }}</span>
+                {%- endif -%}
+                {%- if block.settings.usp_2 != blank -%}
+                  <span class="product__usp">{% render 'icon', icon: block.settings.usp_2_icon %} {{ block.settings.usp_2 | escape }}</span>
+                {%- endif -%}
+                {%- if block.settings.usp_3 != blank -%}
+                  <span class="product__usp">{% render 'icon', icon: block.settings.usp_3_icon %} {{ block.settings.usp_3 | escape }}</span>
+                {%- endif -%}
+              </div>
+
+            {%- when 'accordion' -%}
+              {%- liquid
+                assign acc_content = block.settings.content
+                if block.settings.metafield_key != blank
+                  assign mf_parts = block.settings.metafield_key | split: '.'
+                  assign mf = product.metafields[mf_parts[0]][mf_parts[1]]
+                  if mf.value != blank
+                    assign acc_content = mf | metafield_tag
+                  endif
+                endif
+              -%}
+              {%- if acc_content != blank -%}
+                <div class="product__accordions" {{ block.shopify_attributes }}>
+                  <details {% if block.settings.open_by_default %}open{% endif %}>
+                    <summary class="accordion__summary">
+                      {{ block.settings.heading | escape }}
+                      {% render 'icon', icon: 'caret' %}
+                    </summary>
+                    <div class="accordion__content rte">{{ acc_content }}</div>
+                  </details>
+                </div>
+              {%- endif -%}
+
+            {%- when 'text' -%}
+              {%- if block.settings.text != blank -%}
+                <div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+              {%- endif -%}
+
+            {%- when 'share' -%}
+              <div class="article-share" {{ block.shopify_attributes }}>
+                <span class="text-subdued" style="font-size:1.4rem">{{ 'general.share.title' | t }}:</span>
+                <a class="header__icon" href="https://www.facebook.com/sharer/sharer.php?u={{ request.origin | append: product.url | url_encode }}" target="_blank" rel="noopener" aria-label="Facebook">
+                  {% render 'icon', icon: 'facebook' %}
+                </a>
+                <a class="header__icon" href="https://twitter.com/intent/tweet?url={{ request.origin | append: product.url | url_encode }}&text={{ product.title | url_encode }}" target="_blank" rel="noopener" aria-label="X">
+                  {% render 'icon', icon: 'share' %}
+                </a>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product page",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "title",
+      "name": "Title & rating",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "label": "Show vendor (brand)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "heat_level",
+      "name": "Heat level",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "Metafield key",
+          "info": "Product metafield (namespace.key) holding a number from 1 to 5.",
+          "default": "custom.heat_level"
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "Show quantity selector",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "Show dynamic checkout buttons",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "inventory",
+      "name": "Inventory status",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "low_threshold",
+          "label": "Low stock threshold",
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "default": 10
+        }
+      ]
+    },
+    {
+      "type": "usps",
+      "name": "USP list",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "usp_1", "label": "USP 1", "default": "EU + Swiss shipping — free from €75" },
+        {
+          "type": "select",
+          "id": "usp_1_icon",
+          "label": "USP 1 icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "package", "label": "Package" },
+            { "value": "muscle", "label": "Muscle" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "award", "label": "Award" }
+          ],
+          "default": "truck"
+        },
+        { "type": "text", "id": "usp_2", "label": "USP 2", "default": "High in protein, low in sugar" },
+        {
+          "type": "select",
+          "id": "usp_2_icon",
+          "label": "USP 2 icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "package", "label": "Package" },
+            { "value": "muscle", "label": "Muscle" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "award", "label": "Award" }
+          ],
+          "default": "muscle"
+        },
+        { "type": "text", "id": "usp_3", "label": "USP 3", "default": "Same-day dispatch before 2pm CET" },
+        {
+          "type": "select",
+          "id": "usp_3_icon",
+          "label": "USP 3 icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "package", "label": "Package" },
+            { "value": "muscle", "label": "Muscle" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "award", "label": "Award" }
+          ],
+          "default": "clock"
+        }
+      ]
+    },
+    {
+      "type": "taste_meter",
+      "name": "Taste-o-meter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Bars render from numeric product metafields holding 0–100 values. A bar is hidden when its metafield is empty."
+        },
+        {
+          "type": "text",
+          "id": "saltiness_key",
+          "label": "Saltiness metafield",
+          "default": "custom.saltiness"
+        },
+        {
+          "type": "text",
+          "id": "sweetness_key",
+          "label": "Sweetness metafield",
+          "default": "custom.sweetness"
+        },
+        {
+          "type": "text",
+          "id": "softness_key",
+          "label": "Softness metafield",
+          "default": "custom.softness"
+        },
+        {
+          "type": "text",
+          "id": "spiciness_key",
+          "label": "Spiciness metafield",
+          "default": "custom.spiciness"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Ingredients"
+        },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "Metafield key",
+          "info": "Optional. Product metafield (namespace.key) to display, e.g. custom.ingredients or custom.nutrition. Falls back to the content below."
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "share",
+      "name": "Share buttons",
+      "limit": 1,
+      "settings": []
+    }
+  ]
+}
+{% endschema %}

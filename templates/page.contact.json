@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "eyebrow": "Contact",
+        "heading": "Get in touch",
+        "text": "<p>Questions about an order, our products or a partnership? You'll find answers to the most common topics on our customer support page — or send us a message and we'll usually reply within 24 hours on business days.</p>",
+        "email": "support@jerky.store",
+        "show_company_field": false,
+        "show_phone_field": false
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "faq-1": {
+          "type": "question",
+          "settings": {
+            "question": "How fast do you ship?",
+            "answer": "<p>Orders placed before 2pm CET on weekdays typically ship the same or next business day from Dresden, Germany.</p>"
+          }
+        },
+        "faq-2": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you deliver?",
+            "answer": "<p>We ship to the whole EU + Switzerland with tracked delivery to your door or pickup point.</p>"
+          }
+        },
+        "faq-3": {
+          "type": "question",
+          "settings": {
+            "question": "When is shipping free?",
+            "answer": "<p>Shipping is free on orders over €75.</p>"
+          }
+        }
+      },
+      "block_order": ["faq-1", "faq-2", "faq-3"],
+      "settings": {
+        "eyebrow": "Quick answers",
+        "heading": "Frequently asked questions",
+        "color_scheme": "default"
+      }
+    }
+  },
+  "order": ["contact", "faq"]
+}

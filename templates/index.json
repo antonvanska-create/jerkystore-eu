@@ -1,0 +1,269 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "overlay_opacity": 55,
+        "height": "large",
+        "alignment": "left",
+        "eyebrow": "Beef jerky · Biltong · Meat snacks",
+        "heading": "EU's #1 Destination for Beef Jerky",
+        "heading_size": "h0",
+        "text": "Explore our collection of high-quality beef jerky, biltong, and meat snacks from top brands. Fast shipping, bold flavors, and zero regrets — your perfect snack adventure starts here!",
+        "button_label": "See all products",
+        "button_link": "shopify://collections/jerky-store",
+        "button_label_2": "Wholesale & B2B",
+        "button_link_2": "/pages/b2b"
+      }
+    },
+    "usp-bar": {
+      "type": "usp-bar",
+      "blocks": {
+        "usp-1": {
+          "type": "usp",
+          "settings": {
+            "icon": "truck",
+            "title": "EU + Swiss shipping",
+            "text": "Tracked to your door or pickup point across Europe"
+          }
+        },
+        "usp-2": {
+          "type": "usp",
+          "settings": {
+            "icon": "flame",
+            "title": "100+ snacks, 20+ brands",
+            "text": "The biggest jerky & biltong selection in Europe"
+          }
+        },
+        "usp-3": {
+          "type": "usp",
+          "settings": {
+            "icon": "leaf",
+            "title": "Always fresh",
+            "text": "Direct from manufacturers for maximum freshness"
+          }
+        },
+        "usp-4": {
+          "type": "usp",
+          "settings": {
+            "icon": "globe",
+            "title": "We plant trees",
+            "text": "Every order over €50 plants a mangrove tree"
+          }
+        }
+      },
+      "block_order": ["usp-1", "usp-2", "usp-3", "usp-4"],
+      "settings": {
+        "color_scheme": "surface",
+        "stacked": false
+      }
+    },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "cat-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "beef-jerky"
+          }
+        },
+        "cat-2": {
+          "type": "collection",
+          "settings": {
+            "collection": "biltong"
+          }
+        },
+        "cat-3": {
+          "type": "collection",
+          "settings": {
+            "collection": "meat-snacks"
+          }
+        },
+        "cat-4": {
+          "type": "collection",
+          "settings": {
+            "collection": "bundles"
+          }
+        }
+      },
+      "block_order": ["cat-1", "cat-2", "cat-3", "cat-4"],
+      "settings": {
+        "eyebrow": "Find your flavour",
+        "heading": "Shop by category",
+        "subheading": "From classic beef jerky to air-dried biltong and plant-based picks.",
+        "center_heading": false
+      }
+    },
+    "bestsellers": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "popular",
+        "eyebrow": "Get started",
+        "heading": "Most loved snacks",
+        "subheading": "Check our most loved snacks, bundles and new arrivals",
+        "products_to_show": 8,
+        "show_view_all": true,
+        "color_scheme": "default"
+      }
+    },
+    "gift-boxes": {
+      "type": "image-with-text",
+      "settings": {
+        "image_ratio": "landscape",
+        "layout": "image_first",
+        "eyebrow": "Gift boxes",
+        "heading": "Boxes that hit harder",
+        "text": "<p>Flat-packed gift boxes. Add one to your order, fold it at home, fill it with the jerky you picked. Forget the cake — this hits harder.</p>",
+        "button_label": "Shop gift ideas",
+        "button_link": "shopify://collections/gift-ideas",
+        "button_style": "primary",
+        "color_scheme": "surface"
+      }
+    },
+    "brands": {
+      "type": "logo-list",
+      "blocks": {
+        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "link": "shopify://collections/jack-links" } },
+        "brand-2": { "type": "logo", "settings": { "name": "BiFi", "link": "shopify://collections/bifi" } },
+        "brand-3": { "type": "logo", "settings": { "name": "Indiana", "link": "shopify://collections/indiana" } },
+        "brand-4": { "type": "logo", "settings": { "name": "Wild West", "link": "shopify://collections/wild-west" } },
+        "brand-5": { "type": "logo", "settings": { "name": "Renjer", "link": "shopify://collections/renjer" } },
+        "brand-6": { "type": "logo", "settings": { "name": "Grizzly Foods", "link": "shopify://collections/grizzly-foods" } },
+        "brand-7": { "type": "logo", "settings": { "name": "Kuivalihakundi", "link": "shopify://collections/kuivalihakundi" } },
+        "brand-8": { "type": "logo", "settings": { "name": "Cherky", "link": "shopify://collections/cherky" } }
+      },
+      "block_order": ["brand-1", "brand-2", "brand-3", "brand-4", "brand-5", "brand-6", "brand-7", "brand-8"],
+      "settings": {
+        "heading": "Shop by brand",
+        "color_scheme": "default"
+      }
+    },
+    "discover": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "newest-products",
+        "eyebrow": "New arrivals",
+        "heading": "Discover something new",
+        "subheading": "Craft jerky, organic picks, and hidden gems from across Europe",
+        "products_to_show": 8,
+        "show_view_all": true,
+        "color_scheme": "dark"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "review-1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "The best jerky selection I've found in Europe. Fast delivery and everything arrived fresh.",
+            "author": "Marco T.",
+            "note": "Verified customer"
+          }
+        },
+        "review-2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "Ordered the biltong bundle for the office — gone in two days. Reordering already.",
+            "author": "Sofie L.",
+            "note": "Verified customer"
+          }
+        },
+        "review-3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 4,
+            "quote": "Great range of brands you can't get anywhere else. Wild West Honey BBQ is my favourite.",
+            "author": "Jonas K.",
+            "note": "Verified customer"
+          }
+        }
+      },
+      "block_order": ["review-1", "review-2", "review-3"],
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "What customers say",
+        "subheading": "Customers rate us 4.2/5 based on 1,700+ reviews",
+        "color_scheme": "default"
+      }
+    },
+    "info-tiles": {
+      "type": "multicolumn",
+      "blocks": {
+        "tile-1": {
+          "type": "column",
+          "settings": {
+            "icon": "package",
+            "title": "Shipped with love",
+            "text": "<p>Tracked delivery across the European Union + Switzerland.</p>",
+            "link_label": "Shipping info",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "tile-2": {
+          "type": "column",
+          "settings": {
+            "icon": "award",
+            "title": "Earn rewards",
+            "text": "<p>Join Jerky Store Benefits and save on every order.</p>",
+            "link_label": "Join today",
+            "link": "/pages/jerky-store-benefits"
+          }
+        },
+        "tile-3": {
+          "type": "column",
+          "settings": {
+            "icon": "handshake",
+            "title": "Buying for a business?",
+            "text": "<p>Start with VAT 0% prices and wholesale pricing today.</p>",
+            "link_label": "Register for B2B",
+            "link": "/pages/b2b"
+          }
+        }
+      },
+      "block_order": ["tile-1", "tile-2", "tile-3"],
+      "settings": {
+        "eyebrow": "",
+        "heading": "More than a snack shop",
+        "subheading": "",
+        "center_heading": true,
+        "columns": 3,
+        "color_scheme": "surface"
+      }
+    },
+    "blog": {
+      "type": "blog-posts",
+      "settings": {
+        "blog": "news",
+        "eyebrow": "Jerky knowledge",
+        "heading": "From the blog",
+        "posts_to_show": 3,
+        "show_excerpt": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Join the Jerky Crew",
+        "heading": "Get 15% off your first order*",
+        "text": "Join the Jerky Crew and get instant access to your discount. Plus be among the first to hear about new discounts and product launches. *Valid for products at regular price, one use per customer.",
+        "color_scheme": "dark"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "usp-bar",
+    "categories",
+    "bestsellers",
+    "gift-boxes",
+    "brands",
+    "discover",
+    "testimonials",
+    "info-tiles",
+    "blog",
+    "newsletter"
+  ]
+}

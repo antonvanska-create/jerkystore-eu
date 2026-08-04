@@ -1,0 +1,44 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "We ship to the whole EU + Switzerland",
+            "icon": "truck",
+            "link": ""
+          }
+        },
+        "announcement-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping from €75",
+            "icon": "package",
+            "link": ""
+          }
+        },
+        "announcement-3": {
+          "type": "announcement",
+          "settings": {
+            "text": "B2B & wholesale — VAT 0% for EU businesses",
+            "icon": "handshake",
+            "link": "/pages/b2b"
+          }
+        }
+      },
+      "block_order": ["announcement-1", "announcement-2", "announcement-3"]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_width": 140,
+        "menu": "main-menu"
+      }
+    }
+  },
+  "order": ["announcement-bar", "header"]
+}

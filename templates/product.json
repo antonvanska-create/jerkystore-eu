@@ -1,0 +1,110 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_vendor": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "heat": {
+          "type": "heat_level",
+          "settings": {
+            "metafield_key": "custom.heat_level"
+          }
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true
+          }
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "low_threshold": 10
+          }
+        },
+        "usps": {
+          "type": "usps",
+          "settings": {}
+        },
+        "taste": {
+          "type": "taste_meter",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "ingredients": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Ingredient list",
+            "metafield_key": "custom.ingredients",
+            "content": "<p>Always check the packaging for the most accurate and up-to-date ingredient information.</p>",
+            "open_by_default": false
+          }
+        },
+        "nutrition": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Nutritional facts per 100g",
+            "metafield_key": "custom.nutrition",
+            "open_by_default": false
+          }
+        },
+        "producer": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Producer information",
+            "metafield_key": "custom.producer",
+            "open_by_default": false
+          }
+        },
+        "shipping": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Shipping & delivery",
+            "content": "<p>Orders placed on weekdays before 2pm CET typically ship the same or next business day from Dresden, Germany. Free shipping on orders over €75. We ship to the whole EU + Switzerland with tracking.</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "heat",
+        "variants",
+        "buy",
+        "inventory",
+        "usps",
+        "taste",
+        "description",
+        "ingredients",
+        "nutrition",
+        "producer",
+        "shipping"
+      ]
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You might also like",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": ["main", "related"]
+}
