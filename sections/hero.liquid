@@ -11,6 +11,16 @@
         {% if section.index == 1 %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
       >
     </div>
+  {%- elsif section.settings.image_asset != blank -%}
+    <div class="hero__media">
+      <img
+        src="{{ section.settings.image_asset | asset_url }}"
+        alt=""
+        width="2400"
+        height="938"
+        {% if section.index == 1 %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+      >
+    </div>
   {%- endif -%}
   <div class="hero__overlay"></div>
 
@@ -47,6 +57,12 @@
       "type": "image_picker",
       "id": "image",
       "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Bundled background asset",
+      "info": "Filename of an image shipped in the theme's assets folder (e.g. hero-home.jpg). Used when no image is selected."
     },
     {
       "type": "range",

@@ -23,7 +23,14 @@
           style="width: {{ section.settings.logo_width }}px"
         >
       {%- else -%}
-        {{ shop.name }}
+        <img
+          src="{{ 'logo-jerky-store.png' | asset_url }}"
+          alt="{{ shop.name | escape }}"
+          class="header__logo-image"
+          width="{{ section.settings.logo_width }}"
+          height="{{ section.settings.logo_width | times: 0.316 | round }}"
+          style="width: {{ section.settings.logo_width }}px"
+        >
       {%- endif -%}
     </a>
 

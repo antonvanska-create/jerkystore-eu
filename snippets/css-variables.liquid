@@ -4,9 +4,53 @@
   assign body_font_bold = body_font | font_modify: 'weight', 'bold'
   assign body_font_italic = body_font | font_modify: 'style', 'italic'
   assign heading_font_bold = heading_font | font_modify: 'weight', '700'
+
+  comment
+    Bundled fallback fonts (assets/font-*.woff2) guarantee brand typography
+    even if the font_picker setting fails to resolve to a library font.
+  endcomment
+  assign heading_fallback = 'Oswald'
+  assign body_fallback = 'Archivo Narrow'
+
+  assign heading_family = heading_font.family
+  if heading_family == blank
+    assign heading_family = heading_fallback
+  endif
+  assign body_family = body_font.family
+  if body_family == blank
+    assign body_family = body_fallback
+  endif
 -%}
 
 <style>
+  @font-face {
+    font-family: 'Oswald';
+    font-style: normal;
+    font-weight: 200 700;
+    font-display: swap;
+    src: url('{{ 'font-oswald.woff2' | asset_url }}') format('woff2');
+  }
+  @font-face {
+    font-family: 'Assistant';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('{{ 'font-assistant.woff2' | asset_url }}') format('woff2');
+  }
+  @font-face {
+    font-family: 'Archivo Narrow';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('{{ 'font-archivo-narrow.woff2' | asset_url }}') format('woff2');
+  }
+  @font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('{{ 'font-montserrat.woff2' | asset_url }}') format('woff2');
+  }
   {{ body_font | font_face: font_display: 'swap' }}
   {{ heading_font | font_face: font_display: 'swap' }}
   {%- if body_font_bold -%}{{ body_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
@@ -16,23 +60,23 @@
 
 {% style %}
   :root {
-    --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
-    --font-body-style: {{ body_font.style }};
-    --font-body-weight: {{ body_font.weight }};
+    --font-body-family: '{{ body_family }}', '{{ body_fallback }}', {{ body_font.fallback_families | default: 'sans-serif' }};
+    --font-body-style: {{ body_font.style | default: 'normal' }};
+    --font-body-weight: {{ body_font.weight | default: 400 }};
     {%- if body_font_bold %}
-    --font-body-weight-bold: {{ body_font_bold.weight }};
+    --font-body-weight-bold: {{ body_font_bold.weight | default: 700 }};
     {%- else %}
     --font-body-weight-bold: 700;
     {%- endif %}
-    --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
-    --font-heading-style: {{ heading_font.style }};
+    --font-heading-family: '{{ heading_family }}', '{{ heading_fallback }}', {{ heading_font.fallback_families | default: 'sans-serif' }};
+    --font-heading-style: {{ heading_font.style | default: 'normal' }};
     {%- if heading_font_bold %}
-    --font-heading-weight: {{ heading_font_bold.weight }};
+    --font-heading-weight: {{ heading_font_bold.weight | default: 700 }};
     {%- else %}
-    --font-heading-weight: {{ heading_font.weight }};
+    --font-heading-weight: {{ heading_font.weight | default: 600 }};
     {%- endif %}
-    --font-heading-scale: {{ settings.type_heading_scale | divided_by: 100.0 }};
-    --font-body-scale: {{ settings.type_body_scale | divided_by: 100.0 }};
+    --font-heading-scale: {{ settings.type_heading_scale | default: 100 | divided_by: 100.0 }};
+    --font-body-scale: {{ settings.type_body_scale | default: 100 | divided_by: 100.0 }};
     {%- if settings.type_heading_uppercase %}
     --font-heading-transform: uppercase;
     --font-heading-spacing: 0.02em;
@@ -41,25 +85,25 @@
     --font-heading-spacing: 0;
     {%- endif %}
 
-    --color-background: {{ settings.color_background.red }}, {{ settings.color_background.green }}, {{ settings.color_background.blue }};
-    --color-surface: {{ settings.color_surface.red }}, {{ settings.color_surface.green }}, {{ settings.color_surface.blue }};
-    --color-text: {{ settings.color_text.red }}, {{ settings.color_text.green }}, {{ settings.color_text.blue }};
-    --color-text-subdued: {{ settings.color_text_subdued.red }}, {{ settings.color_text_subdued.green }}, {{ settings.color_text_subdued.blue }};
-    --color-accent: {{ settings.color_accent.red }}, {{ settings.color_accent.green }}, {{ settings.color_accent.blue }};
-    {%- assign accent_light = settings.color_accent | color_lighten: 28 %}
+    --color-background: {{ settings.color_background.red | default: 250 }}, {{ settings.color_background.green | default: 247 }}, {{ settings.color_background.blue | default: 242 }};
+    --color-surface: {{ settings.color_surface.red | default: 255 }}, {{ settings.color_surface.green | default: 255 }}, {{ settings.color_surface.blue | default: 255 }};
+    --color-text: {{ settings.color_text.red | default: 51 }}, {{ settings.color_text.green | default: 45 }}, {{ settings.color_text.blue | default: 44 }};
+    --color-text-subdued: {{ settings.color_text_subdued.red | default: 111 }}, {{ settings.color_text_subdued.green | default: 98 }}, {{ settings.color_text_subdued.blue | default: 91 }};
+    --color-accent: {{ settings.color_accent.red | default: 131 }}, {{ settings.color_accent.green | default: 21 }}, {{ settings.color_accent.blue | default: 24 }};
+    {%- assign accent_light = settings.color_accent | default: '#831518' | color_lighten: 28 %}
     --color-accent-light: {{ accent_light | color_extract: 'red' }}, {{ accent_light | color_extract: 'green' }}, {{ accent_light | color_extract: 'blue' }};
-    --color-accent-contrast: {{ settings.color_accent_contrast.red }}, {{ settings.color_accent_contrast.green }}, {{ settings.color_accent_contrast.blue }};
-    --color-dark-background: {{ settings.color_dark_background.red }}, {{ settings.color_dark_background.green }}, {{ settings.color_dark_background.blue }};
-    --color-dark-surface: {{ settings.color_dark_surface.red }}, {{ settings.color_dark_surface.green }}, {{ settings.color_dark_surface.blue }};
-    --color-dark-text: {{ settings.color_dark_text.red }}, {{ settings.color_dark_text.green }}, {{ settings.color_dark_text.blue }};
-    --color-sale: {{ settings.color_sale.red }}, {{ settings.color_sale.green }}, {{ settings.color_sale.blue }};
-    --color-success: {{ settings.color_success.red }}, {{ settings.color_success.green }}, {{ settings.color_success.blue }};
-    --color-error: {{ settings.color_error.red }}, {{ settings.color_error.green }}, {{ settings.color_error.blue }};
+    --color-accent-contrast: {{ settings.color_accent_contrast.red | default: 255 }}, {{ settings.color_accent_contrast.green | default: 255 }}, {{ settings.color_accent_contrast.blue | default: 255 }};
+    --color-dark-background: {{ settings.color_dark_background.red | default: 34 }}, {{ settings.color_dark_background.green | default: 23 }}, {{ settings.color_dark_background.blue | default: 19 }};
+    --color-dark-surface: {{ settings.color_dark_surface.red | default: 51 }}, {{ settings.color_dark_surface.green | default: 35 }}, {{ settings.color_dark_surface.blue | default: 30 }};
+    --color-dark-text: {{ settings.color_dark_text.red | default: 250 }}, {{ settings.color_dark_text.green | default: 246 }}, {{ settings.color_dark_text.blue | default: 240 }};
+    --color-sale: {{ settings.color_sale.red | default: 131 }}, {{ settings.color_sale.green | default: 21 }}, {{ settings.color_sale.blue | default: 24 }};
+    --color-success: {{ settings.color_success.red | default: 63 }}, {{ settings.color_success.green | default: 122 }}, {{ settings.color_success.blue | default: 78 }};
+    --color-error: {{ settings.color_error.red | default: 179 }}, {{ settings.color_error.green | default: 38 }}, {{ settings.color_error.blue | default: 30 }};
 
-    --page-width: {{ settings.layout_page_width }}px;
-    --section-spacing: {{ settings.layout_section_spacing }}px;
-    --radius: {{ settings.layout_corner_radius }}px;
-    --radius-small: {{ settings.layout_corner_radius | times: 0.6 | round }}px;
+    --page-width: {{ settings.layout_page_width | default: 1300 }}px;
+    --section-spacing: {{ settings.layout_section_spacing | default: 64 }}px;
+    --radius: {{ settings.layout_corner_radius | default: 10 }}px;
+    --radius-small: {{ settings.layout_corner_radius | default: 10 | times: 0.6 | round }}px;
 
     {%- if settings.button_uppercase %}
     --button-transform: uppercase;
