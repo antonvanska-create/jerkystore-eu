@@ -1,4 +1,4 @@
-<div class="hero hero--{{ section.settings.height }}" style="--hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}">
+<div class="hero hero--{{ section.settings.height }} {% if section.settings.scheme == 'light' %}hero--light{% endif %}" style="--hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}">
   {%- if section.settings.image != blank -%}
     <div class="hero__media">
       <img
@@ -73,6 +73,17 @@
       "step": 5,
       "unit": "%",
       "default": 55
+    },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Color scheme",
+      "info": "Light renders on the page background with dark text (no overlay).",
+      "options": [
+        { "value": "dark", "label": "Dark" },
+        { "value": "light", "label": "Light" }
+      ],
+      "default": "dark"
     },
     {
       "type": "select",

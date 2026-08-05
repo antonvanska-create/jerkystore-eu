@@ -3,53 +3,53 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "overlay_opacity": 55,
-        "image_asset": "hero-home.jpg",
-        "height": "large",
+        "overlay_opacity": 0,
+        "scheme": "light",
+        "height": "medium",
         "alignment": "left",
-        "eyebrow": "Beef jerky · Biltong · Meat snacks",
-        "heading": "EU's #1 Destination for Beef Jerky",
+        "eyebrow": "Jerky Store Europe",
+        "heading": "The craft of dried meat.",
         "heading_size": "h0",
-        "text": "Explore our collection of high-quality beef jerky, biltong, and meat snacks from top brands. Fast shipping, bold flavors, and zero regrets — your perfect snack adventure starts here!",
-        "button_label": "See all products",
+        "text": "Europe's most considered selection of beef jerky, biltong and meat snacks — slow-dried by makers who care, shipped fresh from Dresden.",
+        "button_label": "Shop the collection",
         "button_link": "shopify://collections/jerky-store",
-        "button_label_2": "Wholesale & B2B",
-        "button_link_2": "/pages/b2b"
+        "button_label_2": "Our story",
+        "button_link_2": "/pages/contact"
       }
     },
-    "usp-bar": {
+    "trust": {
       "type": "usp-bar",
       "blocks": {
         "usp-1": {
           "type": "usp",
           "settings": {
             "icon": "truck",
-            "title": "EU + Swiss shipping",
-            "text": "Tracked to your door or pickup point across Europe"
+            "title": "Free EU shipping from €75",
+            "text": "Tracked delivery, EU + Switzerland"
           }
         },
         "usp-2": {
           "type": "usp",
           "settings": {
-            "icon": "flame",
-            "title": "100+ snacks, 20+ brands",
-            "text": "The biggest jerky & biltong selection in Europe"
+            "icon": "star",
+            "title": "1,700+ reviews",
+            "text": "Rated 4.2/5 by our customers"
           }
         },
         "usp-3": {
           "type": "usp",
           "settings": {
-            "icon": "leaf",
-            "title": "Always fresh",
-            "text": "Direct from manufacturers for maximum freshness"
+            "icon": "award",
+            "title": "20+ curated brands",
+            "text": "From global names to European craft"
           }
         },
         "usp-4": {
           "type": "usp",
           "settings": {
-            "icon": "globe",
-            "title": "We plant trees",
-            "text": "Every order over €50 plants a mangrove tree"
+            "icon": "handshake",
+            "title": "B2B & wholesale",
+            "text": "VAT 0% for EU businesses"
           }
         }
       },
@@ -83,73 +83,66 @@
         "cat-4": {
           "type": "collection",
           "settings": {
-            "collection": "bundles"
+            "collection": "premium-jerky"
           }
         }
       },
       "block_order": ["cat-1", "cat-2", "cat-3", "cat-4"],
       "settings": {
-        "eyebrow": "Find your flavour",
-        "heading": "Shop by category",
-        "subheading": "From classic beef jerky to air-dried biltong and plant-based picks.",
-        "center_heading": false
+        "eyebrow": "Categories",
+        "heading": "Choose your craft",
+        "subheading": "",
+        "center_heading": true
       }
     },
-    "bestsellers": {
+    "popular": {
       "type": "featured-collection",
       "settings": {
         "collection": "popular",
-        "eyebrow": "Get started",
-        "heading": "Most loved snacks",
-        "subheading": "Check our most loved snacks, bundles and new arrivals",
+        "eyebrow": "Popular products",
+        "heading": "Loved by meat lovers",
+        "subheading": "",
         "products_to_show": 8,
         "show_view_all": true,
         "color_scheme": "default"
       }
     },
-    "gift-boxes": {
+    "statement": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Our promise",
+        "heading": "Slow-dried. Hand-picked. Shipped fresh.",
+        "text": "<p>Every product in our range earns its place. We work directly with manufacturers across Europe and beyond, so what reaches your door is exactly what the maker intended — nothing tired, nothing mass-warehoused.</p>",
+        "alignment": "center",
+        "button_label": "",
+        "color_scheme": "default"
+      }
+    },
+    "story": {
       "type": "image-with-text",
       "settings": {
         "image_ratio": "landscape",
         "image_asset": "image-gift-box.jpg",
-        "layout": "image_first",
-        "eyebrow": "Gift boxes",
-        "heading": "Boxes that hit harder",
-        "text": "<p>Flat-packed gift boxes. Add one to your order, fold it at home, fill it with the jerky you picked. Forget the cake — this hits harder.</p>",
-        "button_label": "Shop gift ideas",
+        "layout": "text_first",
+        "eyebrow": "For the table",
+        "heading": "Made for sharing. Rarely shared.",
+        "text": "<p>Biltong on a board, jerky for the trail, chilli strips for the brave friend. Build a box worth fighting over — or keep it all to yourself. We won't judge.</p>",
+        "button_label": "Build a gift box",
         "button_link": "shopify://collections/gift-ideas",
-        "button_style": "primary",
+        "button_style": "secondary",
         "color_scheme": "surface"
-      }
-    },
-    "brands": {
-      "type": "logo-list",
-      "blocks": {
-        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "asset": "logo-jack-links.png", "link": "shopify://collections/jack-links" } },
-        "brand-2": { "type": "logo", "settings": { "name": "BiFi", "asset": "logo-bifi.webp", "link": "shopify://collections/bifi" } },
-        "brand-3": { "type": "logo", "settings": { "name": "Indiana", "asset": "logo-indiana.png", "link": "shopify://collections/indiana" } },
-        "brand-4": { "type": "logo", "settings": { "name": "Wild West", "asset": "logo-wild-west.webp", "link": "shopify://collections/wild-west" } },
-        "brand-5": { "type": "logo", "settings": { "name": "Renjer", "asset": "logo-renjer.png", "link": "shopify://collections/renjer" } },
-        "brand-6": { "type": "logo", "settings": { "name": "Grizzly Foods", "asset": "logo-grizzly-foods.png", "link": "shopify://collections/grizzly-foods" } },
-        "brand-7": { "type": "logo", "settings": { "name": "Kuivalihakundi", "asset": "logo-kuivalihakundi.png", "link": "shopify://collections/kuivalihakundi" } },
-        "brand-8": { "type": "logo", "settings": { "name": "Cherky", "asset": "logo-cherky.png", "link": "shopify://collections/cherky" } }
-      },
-      "block_order": ["brand-1", "brand-2", "brand-3", "brand-4", "brand-5", "brand-6", "brand-7", "brand-8"],
-      "settings": {
-        "heading": "Shop by brand",
-        "color_scheme": "default"
       }
     },
     "discover": {
       "type": "featured-collection",
       "settings": {
         "collection": "newest-products",
-        "eyebrow": "New arrivals",
+        "eyebrow": "New in",
         "heading": "Discover something new",
         "subheading": "Craft jerky, organic picks, and hidden gems from across Europe",
         "products_to_show": 8,
         "show_view_all": true,
-        "color_scheme": "dark"
+        "color_scheme": "default"
       }
     },
     "testimonials": {
@@ -186,61 +179,33 @@
       "block_order": ["review-1", "review-2", "review-3"],
       "settings": {
         "eyebrow": "Reviews",
-        "heading": "What customers say",
-        "subheading": "Customers rate us 4.2/5 based on 1,700+ reviews",
-        "color_scheme": "default"
+        "heading": "In their words",
+        "subheading": "Customers rate us 4.2/5 across 1,700+ reviews",
+        "color_scheme": "surface"
       }
     },
-    "info-tiles": {
-      "type": "multicolumn",
+    "brands": {
+      "type": "logo-list",
       "blocks": {
-        "tile-1": {
-          "type": "column",
-          "settings": {
-            "icon": "package",
-            "title": "Shipped with love",
-            "text": "<p>Tracked delivery across the European Union + Switzerland.</p>",
-            "link_label": "Shipping info",
-            "link": "/policies/shipping-policy"
-          }
-        },
-        "tile-2": {
-          "type": "column",
-          "settings": {
-            "icon": "award",
-            "title": "Earn rewards",
-            "text": "<p>Join Jerky Store Benefits and save on every order.</p>",
-            "link_label": "Join today",
-            "link": "/pages/jerky-store-benefits"
-          }
-        },
-        "tile-3": {
-          "type": "column",
-          "settings": {
-            "icon": "handshake",
-            "title": "Buying for a business?",
-            "text": "<p>Start with VAT 0% prices and wholesale pricing today.</p>",
-            "link_label": "Register for B2B",
-            "link": "/pages/b2b"
-          }
-        }
+        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "asset": "logo-jack-links.png", "link": "shopify://collections/jack-links" } },
+        "brand-2": { "type": "logo", "settings": { "name": "Renjer", "asset": "logo-renjer.png", "link": "shopify://collections/renjer" } },
+        "brand-3": { "type": "logo", "settings": { "name": "Kuivalihakundi", "asset": "logo-kuivalihakundi.png", "link": "shopify://collections/kuivalihakundi" } },
+        "brand-4": { "type": "logo", "settings": { "name": "QINA Biltong", "asset": "logo-qina-biltong.png", "link": "shopify://collections/qina-biltong" } },
+        "brand-5": { "type": "logo", "settings": { "name": "Cherky", "asset": "logo-cherky.png", "link": "shopify://collections/cherky" } },
+        "brand-6": { "type": "logo", "settings": { "name": "Fine Gusto", "asset": "logo-fine-gusto.png", "link": "shopify://collections/fine-gusto" } }
       },
-      "block_order": ["tile-1", "tile-2", "tile-3"],
+      "block_order": ["brand-1", "brand-2", "brand-3", "brand-4", "brand-5", "brand-6"],
       "settings": {
-        "eyebrow": "",
-        "heading": "More than a snack shop",
-        "subheading": "",
-        "center_heading": true,
-        "columns": 3,
-        "color_scheme": "surface"
+        "heading": "In good company",
+        "color_scheme": "default"
       }
     },
     "blog": {
       "type": "blog-posts",
       "settings": {
         "blog": "news",
-        "eyebrow": "Jerky knowledge",
-        "heading": "From the blog",
+        "eyebrow": "Journal",
+        "heading": "Reading for the road",
         "posts_to_show": 3,
         "show_excerpt": true
       }
@@ -248,23 +213,23 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "eyebrow": "Join the Jerky Crew",
-        "heading": "Get 15% off your first order*",
-        "text": "Join the Jerky Crew and get instant access to your discount. Plus be among the first to hear about new discounts and product launches. *Valid for products at regular price, one use per customer.",
+        "eyebrow": "The Jerky Journal",
+        "heading": "15% off your first order",
+        "text": "Occasional letters on new makers, flavours worth your time, and subscriber-only offers. No noise.",
         "color_scheme": "dark"
       }
     }
   },
   "order": [
     "hero",
-    "usp-bar",
+    "trust",
     "categories",
-    "bestsellers",
-    "gift-boxes",
-    "brands",
+    "popular",
+    "statement",
+    "story",
     "discover",
     "testimonials",
-    "info-tiles",
+    "brands",
     "blog",
     "newsletter"
   ]
