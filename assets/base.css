@@ -2990,3 +2990,101 @@ details[open] > .accordion__summary .icon-caret {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+/* ==========================================================================
+   Variant layer — Jack Link's-inspired look
+   Loud condensed type, square edges, chevron hero, dark chrome.
+   ========================================================================== */
+
+/* Hero: accent (red) background + chevron V-clip bottom edge */
+.hero--accent {
+  background-color: rgb(var(--color-accent));
+}
+
+.hero--accent .hero__overlay {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, calc(var(--hero-overlay, 0.55) * 0.7)) 100%);
+}
+
+.hero--chevron {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 50% 100%, 0 calc(100% - 3rem));
+}
+
+.hero--chevron .hero__content {
+  padding-bottom: 10rem;
+}
+
+@media screen and (min-width: 750px) {
+  .hero--chevron {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6rem), 50% 100%, 0 calc(100% - 6rem));
+  }
+  .hero--chevron .hero__content {
+    padding-bottom: 13rem;
+  }
+}
+
+.hero--accent .eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Hero CTA: the one deliberate pill on an otherwise square theme */
+.hero__buttons .button:not(.button--secondary) {
+  border-radius: 999px;
+  background-color: #F3ECE1;
+  border-color: #F3ECE1;
+  color: rgb(var(--color-accent));
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-weight: 700;
+}
+
+.hero__buttons .button:not(.button--secondary):hover {
+  filter: none;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* Dark header chrome */
+.header-wrapper--dark {
+  background-color: rgba(10, 10, 10, 0.92);
+  color: #FFFFFF;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.header-wrapper--dark .header__submenu {
+  background-color: rgb(var(--color-dark-background));
+  border-color: rgba(255, 255, 255, 0.08);
+  color: rgb(var(--color-dark-text));
+}
+
+.header-wrapper--dark .header__submenu-link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgb(var(--color-accent-light, var(--color-accent)));
+}
+
+.header-wrapper--dark .header__menu-link:hover,
+.header-wrapper--dark .header__menu-link[aria-expanded='true'],
+.header-wrapper--dark .header__menu-link--active,
+.header-wrapper--dark .header__icon:hover {
+  color: rgb(var(--color-accent-light, var(--color-accent)));
+}
+
+/* Product cards: flat, shadowed, playful overshoot hover */
+.product-card {
+  border: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 34px rgba(0, 0, 0, 0.16);
+}
+
+.product-card .media img {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+
+/* Big statement headings get extra punch */
+h1, .h0, .h1 {
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}

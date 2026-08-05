@@ -3,15 +3,17 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "overlay_opacity": 55,
+        "overlay_opacity": 45,
+        "chevron": true,
+        "scheme": "accent",
         "image_asset": "hero-home.jpg",
         "height": "large",
-        "alignment": "left",
-        "eyebrow": "Beef jerky · Biltong · Meat snacks",
-        "heading": "EU's #1 Destination for Beef Jerky",
+        "alignment": "center",
+        "eyebrow": "The original protein snack",
+        "heading": "Stacks on stacks of beef snacks",
         "heading_size": "h0",
-        "text": "Explore our collection of high-quality beef jerky, biltong, and meat snacks from top brands. Fast shipping, bold flavors, and zero regrets — your perfect snack adventure starts here!",
-        "button_label": "See all products",
+        "text": "100+ jerky, biltong and meat snacks from 20+ brands. Bold flavors. Zero regrets. Shipped across the whole EU + Switzerland.",
+        "button_label": "Shop now",
         "button_link": "shopify://collections/jerky-store",
         "button_label_2": "Wholesale & B2B",
         "button_link_2": "/pages/b2b"
@@ -23,33 +25,33 @@
         "usp-1": {
           "type": "usp",
           "settings": {
-            "icon": "truck",
-            "title": "EU + Swiss shipping",
-            "text": "Tracked to your door or pickup point across Europe"
+            "icon": "muscle",
+            "title": "Up to 50% protein.",
+            "text": "Meat first. Everything else second."
           }
         },
         "usp-2": {
           "type": "usp",
           "settings": {
             "icon": "flame",
-            "title": "100+ snacks, 20+ brands",
-            "text": "The biggest jerky & biltong selection in Europe"
+            "title": "100+ snacks. 20+ brands.",
+            "text": "Europe's biggest jerky selection."
           }
         },
         "usp-3": {
           "type": "usp",
           "settings": {
-            "icon": "leaf",
-            "title": "Always fresh",
-            "text": "Direct from manufacturers for maximum freshness"
+            "icon": "truck",
+            "title": "Ships from Dresden.",
+            "text": "Tracked EU + CH delivery. Free from €75."
           }
         },
         "usp-4": {
           "type": "usp",
           "settings": {
-            "icon": "globe",
-            "title": "We plant trees",
-            "text": "Every order over €50 plants a mangrove tree"
+            "icon": "clock",
+            "title": "Same-day dispatch.",
+            "text": "Order weekdays before 2pm CET."
           }
         }
       },
@@ -89,9 +91,9 @@
       },
       "block_order": ["cat-1", "cat-2", "cat-3", "cat-4"],
       "settings": {
-        "eyebrow": "Find your flavour",
+        "eyebrow": "Pick your protein",
         "heading": "Shop by category",
-        "subheading": "From classic beef jerky to air-dried biltong and plant-based picks.",
+        "subheading": "",
         "center_heading": false
       }
     },
@@ -100,11 +102,23 @@
       "settings": {
         "collection": "popular",
         "eyebrow": "Get started",
-        "heading": "Most loved snacks",
-        "subheading": "Check our most loved snacks, bundles and new arrivals",
+        "heading": "The heavy hitters",
+        "subheading": "Our most loved snacks, bundles and new arrivals",
         "products_to_show": 8,
         "show_view_all": true,
         "color_scheme": "default"
+      }
+    },
+    "statement": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "No lab. Just meat.",
+        "heading": "More protein than your protein shake.",
+        "text": "<p>Beef. Salt. Smoke. That's the whole story. High in protein, low in sugar, no fridge needed.</p>",
+        "alignment": "center",
+        "button_label": "Shop high-protein heroes",
+        "button_link": "shopify://collections/high-protein-heroes",
+        "color_scheme": "dark"
       }
     },
     "gift-boxes": {
@@ -186,9 +200,9 @@
       "block_order": ["review-1", "review-2", "review-3"],
       "settings": {
         "eyebrow": "Reviews",
-        "heading": "What customers say",
+        "heading": "The meat lovers have spoken",
         "subheading": "Customers rate us 4.2/5 based on 1,700+ reviews",
-        "color_scheme": "default"
+        "color_scheme": "dark"
       }
     },
     "info-tiles": {
@@ -208,7 +222,7 @@
           "type": "column",
           "settings": {
             "icon": "award",
-            "title": "Earn rewards",
+            "title": "Earn while you eat",
             "text": "<p>Join Jerky Store Benefits and save on every order.</p>",
             "link_label": "Join today",
             "link": "/pages/jerky-store-benefits"
@@ -249,9 +263,9 @@
       "type": "newsletter",
       "settings": {
         "eyebrow": "Join the Jerky Crew",
-        "heading": "Get 15% off your first order*",
-        "text": "Join the Jerky Crew and get instant access to your discount. Plus be among the first to hear about new discounts and product launches. *Valid for products at regular price, one use per customer.",
-        "color_scheme": "dark"
+        "heading": "We'll keep it beef.",
+        "text": "Get 15% off your first order, plus first dibs on new drops and discounts. *Valid for products at regular price, one use per customer.",
+        "color_scheme": "accent"
       }
     }
   },
@@ -260,6 +274,7 @@
     "usp-bar",
     "categories",
     "bestsellers",
+    "statement",
     "gift-boxes",
     "brands",
     "discover",
