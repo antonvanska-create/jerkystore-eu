@@ -21,7 +21,14 @@
             loading="lazy"
           >
         {%- else -%}
-          <span class="h3">{{ shop.name }}</span>
+          <img
+            src="{{ 'logo-jerky-store.png' | asset_url }}"
+            alt="{{ shop.name | escape }}"
+            width="160"
+            height="51"
+            style="width: 160px; background: rgb(var(--color-dark-text)); padding: 0.8rem; border-radius: var(--radius-small)"
+            loading="lazy"
+          >
         {%- endif -%}
 
         {%- if section.settings.text != blank -%}

@@ -4,6 +4,7 @@
       "type": "hero",
       "settings": {
         "overlay_opacity": 60,
+        "image_asset": "hero-b2b.jpg",
         "height": "medium",
         "alignment": "left",
         "eyebrow": "B2B & Wholesale",
@@ -65,6 +66,7 @@
           "type": "column",
           "settings": {
             "icon": "box",
+            "image_asset": "image-b2b-office.jpg",
             "title": "For offices & companies",
             "text": "<p>Upgrade your office snack game. Beef jerky, biltong, and protein snacks are the perfect alternative to the usual chips and cookies. High in protein, long shelf life, no fridge needed.</p><p>Whether you're stocking a company kitchen, running a wellness program, planning team events, or just keeping your team fuelled — we've got you covered with the biggest variety in Europe.</p>",
             "link_label": "Set up your office account",
@@ -75,6 +77,7 @@
           "type": "column",
           "settings": {
             "icon": "handshake",
+            "image_asset": "image-b2b-retail.jpg",
             "title": "For shops & retailers",
             "text": "<p>Looking for a unique product category with strong margins and loyal customers? Beef jerky and meat snacks are one of the fastest-growing snack segments in Europe, and your customers are already asking for it.</p><p>We supply specialty food shops, health food stores, delis, gas stations, gyms, and outdoor retailers across the EU. One supplier, 15+ brands, simple online ordering.</p>",
             "link_label": "Apply for reseller pricing",
@@ -131,14 +134,14 @@
     "brands": {
       "type": "logo-list",
       "blocks": {
-        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "link": "shopify://collections/jack-links" } },
-        "brand-2": { "type": "logo", "settings": { "name": "BiFi", "link": "shopify://collections/bifi" } },
-        "brand-3": { "type": "logo", "settings": { "name": "Indiana", "link": "shopify://collections/indiana" } },
-        "brand-4": { "type": "logo", "settings": { "name": "Wild West", "link": "shopify://collections/wild-west" } },
-        "brand-5": { "type": "logo", "settings": { "name": "Renjer", "link": "shopify://collections/renjer" } },
-        "brand-6": { "type": "logo", "settings": { "name": "Kuivalihakundi", "link": "shopify://collections/kuivalihakundi" } },
-        "brand-7": { "type": "logo", "settings": { "name": "QINA Biltong", "link": "shopify://collections/qina-biltong" } },
-        "brand-8": { "type": "logo", "settings": { "name": "The Meat Makers", "link": "shopify://collections/the-meat-makers" } }
+        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "asset": "logo-jack-links.png", "link": "shopify://collections/jack-links" } },
+        "brand-2": { "type": "logo", "settings": { "name": "BiFi", "asset": "logo-bifi.webp", "link": "shopify://collections/bifi" } },
+        "brand-3": { "type": "logo", "settings": { "name": "Indiana", "asset": "logo-indiana.png", "link": "shopify://collections/indiana" } },
+        "brand-4": { "type": "logo", "settings": { "name": "Wild West", "asset": "logo-wild-west.webp", "link": "shopify://collections/wild-west" } },
+        "brand-5": { "type": "logo", "settings": { "name": "Renjer", "asset": "logo-renjer.png", "link": "shopify://collections/renjer" } },
+        "brand-6": { "type": "logo", "settings": { "name": "Kuivalihakundi", "asset": "logo-kuivalihakundi.png", "link": "shopify://collections/kuivalihakundi" } },
+        "brand-7": { "type": "logo", "settings": { "name": "QINA Biltong", "asset": "logo-qina-biltong.png", "link": "shopify://collections/qina-biltong" } },
+        "brand-8": { "type": "logo", "settings": { "name": "The Meat Makers", "asset": "logo-the-meat-makers.png", "link": "shopify://collections/the-meat-makers" } }
       },
       "block_order": ["brand-1", "brand-2", "brand-3", "brand-4", "brand-5", "brand-6", "brand-7", "brand-8"],
       "settings": {

@@ -25,6 +25,16 @@
                 loading="lazy"
               >
             </div>
+          {%- elsif block.settings.image_asset != blank -%}
+            <div class="media media--landscape media--rounded" style="margin-bottom: 0.8rem">
+              <img
+                src="{{ block.settings.image_asset | asset_url }}"
+                alt="{{ block.settings.title | escape }}"
+                width="1200"
+                height="896"
+                loading="lazy"
+              >
+            </div>
           {%- elsif block.settings.icon != 'none' -%}
             <span class="usp-bar__icon">
               {% render 'icon', icon: block.settings.icon %}
@@ -106,6 +116,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Bundled image asset",
+          "info": "Filename of an image shipped in the theme's assets folder. Used when no image is selected."
         },
         {
           "type": "select",

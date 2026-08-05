@@ -4,6 +4,7 @@
       "type": "hero",
       "settings": {
         "overlay_opacity": 55,
+        "image_asset": "hero-home.jpg",
         "height": "large",
         "alignment": "left",
         "eyebrow": "Beef jerky · Biltong · Meat snacks",
@@ -110,6 +111,7 @@
       "type": "image-with-text",
       "settings": {
         "image_ratio": "landscape",
+        "image_asset": "image-gift-box.jpg",
         "layout": "image_first",
         "eyebrow": "Gift boxes",
         "heading": "Boxes that hit harder",
@@ -123,14 +125,14 @@
     "brands": {
       "type": "logo-list",
       "blocks": {
-        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "link": "shopify://collections/jack-links" } },
-        "brand-2": { "type": "logo", "settings": { "name": "BiFi", "link": "shopify://collections/bifi" } },
-        "brand-3": { "type": "logo", "settings": { "name": "Indiana", "link": "shopify://collections/indiana" } },
-        "brand-4": { "type": "logo", "settings": { "name": "Wild West", "link": "shopify://collections/wild-west" } },
-        "brand-5": { "type": "logo", "settings": { "name": "Renjer", "link": "shopify://collections/renjer" } },
-        "brand-6": { "type": "logo", "settings": { "name": "Grizzly Foods", "link": "shopify://collections/grizzly-foods" } },
-        "brand-7": { "type": "logo", "settings": { "name": "Kuivalihakundi", "link": "shopify://collections/kuivalihakundi" } },
-        "brand-8": { "type": "logo", "settings": { "name": "Cherky", "link": "shopify://collections/cherky" } }
+        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "asset": "logo-jack-links.png", "link": "shopify://collections/jack-links" } },
+        "brand-2": { "type": "logo", "settings": { "name": "BiFi", "asset": "logo-bifi.webp", "link": "shopify://collections/bifi" } },
+        "brand-3": { "type": "logo", "settings": { "name": "Indiana", "asset": "logo-indiana.png", "link": "shopify://collections/indiana" } },
+        "brand-4": { "type": "logo", "settings": { "name": "Wild West", "asset": "logo-wild-west.webp", "link": "shopify://collections/wild-west" } },
+        "brand-5": { "type": "logo", "settings": { "name": "Renjer", "asset": "logo-renjer.png", "link": "shopify://collections/renjer" } },
+        "brand-6": { "type": "logo", "settings": { "name": "Grizzly Foods", "asset": "logo-grizzly-foods.png", "link": "shopify://collections/grizzly-foods" } },
+        "brand-7": { "type": "logo", "settings": { "name": "Kuivalihakundi", "asset": "logo-kuivalihakundi.png", "link": "shopify://collections/kuivalihakundi" } },
+        "brand-8": { "type": "logo", "settings": { "name": "Cherky", "asset": "logo-cherky.png", "link": "shopify://collections/cherky" } }
       },
       "block_order": ["brand-1", "brand-2", "brand-3", "brand-4", "brand-5", "brand-6", "brand-7", "brand-8"],
       "settings": {

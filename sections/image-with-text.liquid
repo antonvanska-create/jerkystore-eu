@@ -13,6 +13,14 @@
               height="{{ section.settings.image.height }}"
               loading="lazy"
             >
+          {%- elsif section.settings.image_asset != blank -%}
+            <img
+              src="{{ section.settings.image_asset | asset_url }}"
+              alt="{{ section.settings.heading | escape }}"
+              width="1200"
+              height="900"
+              loading="lazy"
+            >
           {%- else -%}
             {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
           {%- endif -%}
@@ -47,6 +55,12 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Bundled image asset",
+      "info": "Filename of an image shipped in the theme's assets folder. Used when no image is selected."
     },
     {
       "type": "select",
