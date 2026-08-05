@@ -122,6 +122,7 @@
       "type": "image-with-text",
       "settings": {
         "image_ratio": "landscape",
+        "image_asset": "image-gift-box.jpg",
         "layout": "text_first",
         "eyebrow": "For the table",
         "heading": "Made for sharing. Rarely shared.",
@@ -186,12 +187,12 @@
     "brands": {
       "type": "logo-list",
       "blocks": {
-        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "link": "shopify://collections/jack-links" } },
-        "brand-2": { "type": "logo", "settings": { "name": "Renjer", "link": "shopify://collections/renjer" } },
-        "brand-3": { "type": "logo", "settings": { "name": "Kuivalihakundi", "link": "shopify://collections/kuivalihakundi" } },
-        "brand-4": { "type": "logo", "settings": { "name": "QINA Biltong", "link": "shopify://collections/qina-biltong" } },
-        "brand-5": { "type": "logo", "settings": { "name": "Cherky", "link": "shopify://collections/cherky" } },
-        "brand-6": { "type": "logo", "settings": { "name": "Fine Gusto", "link": "shopify://collections/fine-gusto" } }
+        "brand-1": { "type": "logo", "settings": { "name": "Jack Link's", "asset": "logo-jack-links.png", "link": "shopify://collections/jack-links" } },
+        "brand-2": { "type": "logo", "settings": { "name": "Renjer", "asset": "logo-renjer.png", "link": "shopify://collections/renjer" } },
+        "brand-3": { "type": "logo", "settings": { "name": "Kuivalihakundi", "asset": "logo-kuivalihakundi.png", "link": "shopify://collections/kuivalihakundi" } },
+        "brand-4": { "type": "logo", "settings": { "name": "QINA Biltong", "asset": "logo-qina-biltong.png", "link": "shopify://collections/qina-biltong" } },
+        "brand-5": { "type": "logo", "settings": { "name": "Cherky", "asset": "logo-cherky.png", "link": "shopify://collections/cherky" } },
+        "brand-6": { "type": "logo", "settings": { "name": "Fine Gusto", "asset": "logo-fine-gusto.png", "link": "shopify://collections/fine-gusto" } }
       },
       "block_order": ["brand-1", "brand-2", "brand-3", "brand-4", "brand-5", "brand-6"],
       "settings": {
